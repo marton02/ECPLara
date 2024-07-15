@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand-custom sticky-top bg-light">
+    <a class="navbar-brand ms-3 my-0 p-0" href="#">
+        <img src="{{ Storage::url($menuLogo) }}" width="75%" alt="">
+    </a>
+    <div class="logo-text lang lang1"><a class="{{ App::currentLocale()=='hu' ? 'lngCur' : '' }}" href="/hu">HUN</a>/<a class="{{ App::currentLocale()=='en' ? 'lngCur' : '' }}" href="/en">ENG</a></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" ><title>menu</title><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" /></svg>
+    </button>
+    <div class="logo-text lang lang2"><a class="{{ App::currentLocale()=='hu' ? 'lngCur' : '' }}" href="/hu">HUN</a>/<a class="{{ App::currentLocale()=='en' ? 'lngCur' : '' }}" href="/en">ENG</a></div>
+    <div class="collapse navbar-collapse mx-3" id="navbarNavAltMarkup">
+      <div class="navbar-nav nav-pills ms-auto">
+        <a class="nav-link mb-3" href="#falburkolatok">Falburkolatok</a>
+        <a class="nav-link mb-3" href="#padloburkolatok">Padlóburkolatok</a>
+      </div>
+    </div>
+</nav>
