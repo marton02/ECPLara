@@ -31,6 +31,10 @@ Route::group([
         ]);
         Route::delete('termekek/{product}/archive',[\App\Http\Controllers\ProductController::class,"archive"])->name("termekek.archive");
 
+        Route::resource('letolthetotartalmak',\App\Http\Controllers\DownloaderController::class)->parameters([
+            "letolthetotartalmak"=>"downloader",
+        ]);
+
         Route::view('about', 'about')->name('about');
     
         Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
@@ -40,3 +44,7 @@ Route::group([
     });
     
 });
+
+
+
+Route::get('files/{slug}',[\App\Http\Controllers\DownloaderController::class,"download"]);
