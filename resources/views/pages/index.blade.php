@@ -19,7 +19,7 @@
     <div class="col-lg-12">
         <div class="card-style clients-table-card mb-30">
             <div class="title d-flex justify-content-end align-items-center text-white mb-4">
-                <a href="{{ route('oldalak.create') }}" class="main-btn btn-primary btn-hover btn-sm">
+                <a href="{{ route('oldalak.create') }}" class="main-btn primary-btn btn-hover btn-sm">
                     Új oldal
                 </a>
             </div>

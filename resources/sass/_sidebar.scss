@@ -102,7 +102,7 @@
 
                 &.active,
                 &:hover {
-                  color: $primary;
+                  color: $secondary;
                   border-color: rgba($primary, 0.15);
                   background: rgba($primary, 0.1);
                 }
@@ -186,7 +186,7 @@
         &:hover {
           & > a,
           & > a.collapsed {
-            color: $dark;
+            color: $primary;
 
             &::before {
               opacity: 1;

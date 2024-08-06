@@ -21,7 +21,7 @@
             <h6>
                 Új oldal adatai
             </h6>
-            <button type="submit" class="btn btn-outline-primary">
+            <button type="submit" class="btn primary-btn-outline">
                 Mentés
             </button>
         </div>

@@ -22,7 +22,7 @@
             <h6>
                 Oldal adatai
             </h6>
-            <button type="submit" class="btn btn-outline-primary">
+            <button type="submit" class="btn primary-btn-outline">
                 Mentés
             </button>
         </div>

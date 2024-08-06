@@ -22,10 +22,10 @@
                 Új termék adatai
             </h6>
             <div class="buttons">
-                <button type="submit" class="btn btn-outline-primary">
+                <button type="submit" class="btn primary-btn-outline">
                     Mentés
                 </button>
-                <a href="{{route('termekek.index')}}" class="btn btn-secondary">
+                <a href="{{route('termekek.index')}}" class="btn secondary-btn">
                     Mégsem
                 </a>
             </div>
