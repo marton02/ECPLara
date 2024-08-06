@@ -51,7 +51,7 @@
                         <!-- end col -->
                         <div class="col-xxl-6 col-lg-12 col-md-6">
                             <div class="form-check checkbox-style mb-30">
-                                <input class="form-check-input" type="checkbox" name="remember" id="remember" value="" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                                <input class="form-check-input" type="checkbox" name="remember" id="remember" value="rememberme" {{ old('remember') ? 'checked' : '' }}>
                                 <label class="form-check-label" for="remember">
                                     {{ __('Remember Me') }}</label>
                             </div>

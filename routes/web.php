@@ -26,6 +26,11 @@ Route::group([
             "oldalak"=>"page",
         ]);
 
+        Route::resource('termekek',\App\Http\Controllers\ProductController::class)->parameters([
+            "termekek"=>"product",
+        ]);
+        Route::delete('termekek/{product}/archive',[\App\Http\Controllers\ProductController::class,"archive"])->name("termekek.archive");
+
         Route::view('about', 'about')->name('about');
     
         Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
