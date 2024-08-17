@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Models\Page;
+use App\Models\ProductGroup;
+use Illuminate\Support\Facades\Storage;
 
 class PageController extends Controller
 {
@@ -48,12 +50,12 @@ class PageController extends Controller
         $thumbnail = $request->file("thumbnail")->store("public/images/heros");
 
         if (!empty($request->homeThumbnail)) {
-            $homeThumbnail = $request->file("homeThumbnail")->store("public/images/thumbnails");
-            $fields["homeThumbnail"] = $homeThumbnail;
+            $homeThumbnail = $request->file("home_thumbnail")->store("public/images/thumbnails");
+            $fields["home_thumbnail"] = $homeThumbnail;
         }
 
         $fields["thumbnail"] = $thumbnail;
-        $fields["content"] = [];
+        $fields["content"] = "";
 
         $page = Page::create($fields);
 
@@ -70,11 +72,28 @@ class PageController extends Controller
     {
         switch ($page->theme) {
             case 'home':
-                return view("pages.mainThemeShow",["page"=>$page]);
+                $pageData = (object)json_decode($page->content,true);
+                $rawPageData = (object)json_decode($page->content,true);
+                
+                $otherFalPages = Page::whereNotIn("id",$pageData->fal ?? [])->where("category","fal")->where("language",$page->language)->get();
+                $otherPadloPages = Page::whereNotIn("id",$pageData->padlo ?? [])->where("category","padlo")->where("language",$page->language)->get();
+
+                foreach ($pageData->fal ?? [] as $key => $fal) {
+                    $pageData->fal[$key] = Page::find($fal);
+                }
+
+                foreach ($pageData->padlo ?? [] as $key => $padlo) {
+                    $pageData->padlo[$key] = Page::find($padlo);
+                }
+
+                return view("pages.mainThemeShow",["page"=>$page, "pageData" => $pageData, "rawPageData" => $rawPageData, "otherFalPages"=>$otherFalPages, "otherPadloPages"=>$otherPadloPages]);
                 break;
             
             case 'product':
-                # code...
+                $ProductGroups = ProductGroup::all();
+                $pageData = json_decode($page->content,true);
+                //dd((object)$pageData);
+                return view("pages.productThemeShow",["page"=>$page,"productGroups" => $ProductGroups,"pageData"=>(object)$pageData]);
                 break;
         }
     }
@@ -92,7 +111,92 @@ class PageController extends Controller
      */
     public function update(UpdatePageRequest $request, Page $page)
     {
-        //
+        $slugInLanguage = Page::where("slug",$request->slug)->where("language",$request->language)->whereNot("id",$page->id)->first();
+
+        if (!empty($slugInLanguage)) {
+            notify()->error("A megadott slug és nyelv páros már létezik!","Létező oldal!");
+            return redirect(back())
+                        ->withInput();
+        }
+
+        $page->name = $request->name;
+        $page->language = $request->language;
+        $page->slug = $request->slug;
+
+        if (!empty($request->thumbnail)) {
+            Storage::delete(Storage::url($page->thumbnail));
+            $thumbnail = $request->file("thumbnail")->store("public/images/heros");
+            $page->thumbnail = $thumbnail;
+        }
+        
+        switch ($page->theme) {
+            case 'home':{
+                $fields = $request->all();// Specify the keys you want to extract
+                $keysToExtract = ['fal', 'padlo'];
+                $pageData = (object)json_decode($page->content,true);
+                $partialArray = array_filter($fields, function($key) use ($keysToExtract) {
+                    return in_array($key, $keysToExtract);
+                }, ARRAY_FILTER_USE_KEY);
+                foreach ($partialArray as $key => $value) {
+                    $partialArray[$key] = json_decode($value);
+                }
+
+                $jsonObject = json_encode($partialArray, JSON_PRETTY_PRINT);
+                $page->content = $jsonObject;
+                break;
+            }
+            
+            case 'product':{
+                $fields = $request->all();// Specify the keys you want to extract
+                $keysToExtract = ['lead', 'yturl', 'catalog', 'guide', 'guarantee', 'characteristic', 'pictos', 'technical', 'categories', 'calculator', 'webshop', 'map'];
+                $pageData = (object)json_decode($page->content,true);
+                
+                // Filter the array to include only the specified keys
+                $partialArray = array_filter($fields, function($key) use ($keysToExtract) {
+                    return in_array($key, $keysToExtract);
+                }, ARRAY_FILTER_USE_KEY);
+
+                if (!empty($request->layer_image)) {
+                    Storage::delete(Storage::url($pageData->layer_image??""));
+                    $layer_image = $request->file("layer_image")->store("public/images/layers");
+                    $partialArray['layer_image'] = $layer_image;
+                }else{
+                    $partialArray['layer_image'] = $pageData->layer_image;
+                }
+
+                $partialArray['carousel'] = $pageData->carousel ?? [];
+
+                $partialArray['accessories'] = $pageData->accessories ?? [];
+
+
+                $jsonObject = json_encode($partialArray, JSON_PRETTY_PRINT);
+                $page->content = $jsonObject;
+
+                $page->category = $request->category;
+
+                if (!empty($request->home_thumbnail)) {
+                    Storage::delete(Storage::url($page->home_thumbnail));
+                    $homeThumbnail = $request->file("home_thumbnail")->store("public/images/thumbnails");
+                    $page->home_thumbnail = $homeThumbnail;
+                }
+
+                break;
+            }
+        }
+
+        if($page->save()){
+
+            notify()->success("Oldal sikeresen módosítva!","Siker!");
+    
+            return redirect(route("oldalak.show",["page"=>$page]));
+        }else{
+
+            notify()->error("Oldal módosítása sikertelen!","Hiba!");
+    
+            return redirect(back())->withInput();
+        }
+
+
     }
 
     /**

@@ -31,6 +31,10 @@ Route::group([
         ]);
         Route::delete('termekek/{product}/archive',[\App\Http\Controllers\ProductController::class,"archive"])->name("termekek.archive");
 
+        Route::resource('kategoriak',\App\Http\Controllers\ProductGroupController::class)->parameters([
+            "kategoriak"=>"productGroup",
+        ]);
+
         Route::resource('letolthetotartalmak',\App\Http\Controllers\DownloaderController::class)->parameters([
             "letolthetotartalmak"=>"downloader",
         ]);

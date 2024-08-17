@@ -15,7 +15,7 @@
 </div>
 <!-- ========== title-wrapper end ========== -->
 
-<form action="{{route('oldalak.update',['page'=>'1'])}}" method="post">
+<form action="{{route('oldalak.update',['page'=>$page])}}" method="post">
     <input type="hidden" name="settingCategory" value="contact">
     <div class="card-style-3 mb-30">
         <div class="title mb-20 d-flex justify-content-between align-items-center">
@@ -40,7 +40,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="language" class="form-label required">Oldal nyelve</label>
-                        <select id="language" name="language" placeholder="Válasszon nyelvet..." required class="form-select">
+                        <select id="language" name="language" placeholder="Válasszon nyelvet..." required class="form-select select2">
                             <option value="" class="d-none" selected>Válasszon nyelvet...</option>
                             <option value="hun" {{ old('language')=='hun' || $page->language == 'hun' ? "selected" : "" }}>Magyar</option>
                             <option value="eng" {{ old('language')=='eng' || $page->language == 'eng' ? "selected" : "" }}>Angol</option>
@@ -72,28 +72,34 @@
             
         </div>
     </div>
-    @csrf
-</form>
-
-
-<form action="{{route('oldalak.update',['page'=>'1'])}}" method="post">
-    <input type="hidden" name="settingCategory" value="contact">
+    
     <div class="card-style-3 mb-30">
         <div class="title mb-20 d-flex justify-content-between align-items-center">
             <h6>
                 Oldal felépítése
+                <i class="text-muted text-sm d-block">
+                    Amennyiben csak egy darab elem van az adott kategóriában, úgy mozgassa meg az adott elemet, hogy rögzítse a pozícióját.
+                </i>
             </h6>
         </div>
         <div class="card-content">
             <div class="row">
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
+                        <h2>
+                            Falburkolatok
+                        </h2>
                         <ul id="tree"></ul>
+                        <input type="hidden" name="fal" id="falOrder" value="[{{implode(', ',$rawPageData->fal ?? [])}}]">
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
+                        <h2>
+                            Padlóburkolatok
+                        </h2>
                         <ul id="tree2"></ul>
+                        <input type="hidden" name="padlo" id="padloOrder" value="[{{implode(', ',$rawPageData->padlo ?? [])}}]">
                     </div>
                 </div>
             </div>
@@ -101,6 +107,7 @@
         </div>
     </div>
     @csrf
+    @method('PUT')
 </form>
 
 
@@ -108,44 +115,98 @@
 
 @section('scripts')
     <script>
-        const data = [
-            {
-                id: 1,
-                level: 1,
-                parent_id: 0,
-                title: 'Branch 1'
-            },
-            {
-                id: 2,
-                level: 2,
-                parent_id: 1,
-                title: 'Branch 2'
-            },
-            {
-                id: 3,
-                level: 2,
-                parent_id: 1,
-                title: 'Branch 3'
-            },
+        const falburkolatok = [
+            @foreach ($pageData->fal ?? [] as $fal)
+                {
+                    id: {{$fal->id}},
+                    level: 1,
+                    parent_id: 0,
+                    title: '{{$fal->name}}'
+                },
+            @endforeach
+            @foreach ($otherFalPages as $fal)
+                {
+                    id: {{$fal->id}},
+                    level: 1,
+                    parent_id: 0,
+                    title: '{{$fal->name}}<br><i>(mentés után jelenik meg)</i>'
+                },
+            @endforeach
+        ]
+
+        const padloburkolatok = [
+            @foreach ($pageData->padlo ?? [] as $padlo)
+                {
+                    id: {{$padlo->id}},
+                    level: 1,
+                    parent_id: 0,
+                    title: '{{$padlo->name}}'
+                },
+            @endforeach
+            @foreach ($otherPadloPages as $padlo)
+                {
+                    id: {{$padlo->id}},
+                    level: 1,
+                    parent_id: 0,
+                    title: '{{$padlo->name}}<br><i>(mentés után jelenik meg)</i>'
+                },
+            @endforeach
         ]
 
         const sortable = new TreeSortable({
             treeSelector: '#tree',
-            maxLevel: 2,
+            maxLevel: 1,
         });
 
-        const $content = data.map(sortable.createBranch);
+        const $content = falburkolatok.map(sortable.createBranch);
         $('#tree').html($content);
 
         sortable.run()
 
-        const sortable2 = new TreeSortable({
-            treeSelector: '#tree2'
+        sortable.onSortCompleted(function(event, ui) {
+            var orders = getOrders('#tree > li'); // get the object
+
+            $('#falOrder').val(JSON.stringify(orders))
         });
 
-        const $content2 = data.map(sortable2.createBranch);
+        sortable.addListener("mouseover",".fa-up-down-left-right",function (event, instance) {
+            var orders = getOrders('#tree > li'); // get the object
+
+            $('#falOrder').val(JSON.stringify(orders))
+        })
+
+        const sortable2 = new TreeSortable({
+            treeSelector: '#tree2',
+            maxLevel: 1,
+        });
+
+        const $content2 = padloburkolatok.map(sortable2.createBranch);
         $('#tree2').html($content2);
 
         sortable2.run()
+
+        // call it from reorder/level change event for example (and you could use it on the other event listeners)
+        sortable2.onSortCompleted((event, ui) => {
+            var orders = getOrders('#tree2 > li'); // get the object
+
+            $('#padloOrder').val(JSON.stringify(orders))
+        });
+
+        sortable2.addListener("mouseover",".fa-up-down-left-right",function (event, instance) {
+            var orders = getOrders('#tree2 > li'); // get the object
+
+            $('#padloOrder').val(JSON.stringify(orders))
+        })
+
+
+        function getOrders(selector)
+        {
+            var data =[];
+            // #sortable is your <ul> tag, change it
+            $(selector).each(function(){
+                data.push($(this).attr("data-id")*1);
+            });
+            return data;
+        }
     </script>
 @endsection

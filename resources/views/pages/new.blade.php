@@ -39,7 +39,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="language" class="form-label required">Oldal nyelve</label>
-                        <select id="language" name="language" placeholder="Válasszon nyelvet..." required class="form-select">
+                        <select id="language" name="language" placeholder="Válasszon nyelvet..." required class="form-select select2">
                             <option value="" class="d-none" selected>Válasszon nyelvet...</option>
                             <option value="hun" {{ old('language')=='hun' ? "selected" : "" }}>Magyar</option>
                             <option value="eng" {{ old('language')=='eng' ? "selected" : "" }}>Angol</option>
@@ -51,7 +51,7 @@
                         <label for="slug" class="form-label required">Slug</label>
                         <div class="input-group">
                             <span class="input-group-text" id="slug-addon">{{url('/')}}/</span>
-                            <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ old('name') }}">
+                            <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ old('name') }}" required>
                         </div>
                         <p class="text-sm mb-25">
                             Az új oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie!
@@ -61,7 +61,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="theme" class="form-label required">Kinézet</label>
-                        <select id="theme" name="theme" placeholder="Válasszon kinézetet..." required class="form-select">
+                        <select id="theme" name="theme" placeholder="Válasszon kinézetet..." required class="form-select select2">
                             <option value="" class="d-none" selected>Válasszon kinézetet...</option>
                             <option value="home" {{ old('theme')=='home' ? "selected" : "" }}>Főoldal</option>
                             <option value="product" {{ old('theme')=='product' ? "selected" : "" }}>Termék oldal</option>

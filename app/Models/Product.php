@@ -20,6 +20,7 @@ class Product extends Model
         "stock",
         "unit_price",
         "sqm_price",
+        "category_id",
     ];
 
     /**
@@ -35,5 +36,9 @@ class Product extends Model
             "on_sale"=>"boolean",
             "discontinued"=>"boolean",
         ];
+    }
+
+    public function category(){
+        return $this->belongsTo(ProductGroup::class);
     }
 }

@@ -56,8 +56,8 @@
 }
 /* primary buttons */
 .primary-btn {
-  background: $primary;
-  color: $white;
+  background: $primary !important;
+  color: $white !important;
 
   &:hover {
     color: $white;

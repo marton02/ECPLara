@@ -85,7 +85,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="stock" class="form-label required">Készletinformáció</label>
-                        <select id="stock" name="stock" placeholder="Válasszon készletinformációt..." required class="form-select">
+                        <select id="stock" name="stock" placeholder="Válasszon készletinformációt..." required class="form-select select2">
                             <option value="" class="d-none" selected>Válasszon készletinformációt...</option>
                             <option value="Készleten" {{ old('stock')=='Készleten' ? "selected" : "" }}>Készleten</option>
                             <option value="A készlet erejéig" {{ old('stock')=='A készlet erejéig' ? "selected" : "" }}>A készlet erejéig</option>
@@ -111,6 +111,20 @@
                         <input class="form-control" type="number" id="sqmPrice" name="sqm_price" required value="{{ old('sqm_price') }}">
                         <p class="text-sm mb-25">
                             Csak a magyar oldalon jelenik meg. 
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label ">Kategória</label>
+                        <select id="category_id" name="category_id" class="form-select select2">
+                            <option value="-1" selected>Bekategorizálatlan</option>
+                            @foreach ($Categories as $category)
+                                <option value="{{$category->id}}" {{ old('category_id')==$category->id ? "selected" : "" }}>{{$category->name_hun}} / {{$category->name_eng}}</option>
+                            @endforeach
+                        </select>
+                        <p class="text-sm mb-25">
+                            A beállított készletinformáció csak a magyar oldalon jelenik meg. 
                         </p>
                     </div>
                 </div>

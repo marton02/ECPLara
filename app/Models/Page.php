@@ -20,6 +20,7 @@ class Page extends Model
         "home_thumbnail",
         "theme",
         "content",
+        "category"
     ];
 
     /**
@@ -35,3 +36,4 @@ class Page extends Model
         ];
     }
 }
+

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use App\Models\ProductGroup;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
@@ -29,7 +30,11 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('products.new');
+        $Categories = ProductGroup::all();
+        $data = [
+            "Categories" => $Categories,
+        ];
+        return view('products.new',$data);
     }
 
     /**
@@ -55,9 +60,11 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
+        $Categories = ProductGroup::all();
 
         $data = [
             "product" => $product,
+            "Categories" => $Categories,
         ];
 
         return view('products.show',$data);
@@ -90,6 +97,11 @@ class ProductController extends Controller
         }
 
         $product->update($fields);
+
+        if($fields["category_id"] == -1){
+            $product->category_id = null;
+            $product->save();
+        }
 
         notify()->success("Termék sikeresen módosítva!","Siker!");
 

@@ -31,6 +31,9 @@
     @notifyCss
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
 </head>
 
 <body>
@@ -149,17 +152,18 @@
             Bold,
             Italic,
             Font,
-            Paragraph
+            Paragraph,
+            List
         } from 'ckeditor5';
 
         document.querySelectorAll( 'textarea.ckeditor' ).forEach((e)=>{
             ClassicEditor
                 .create( e , {
-                    plugins: [ Essentials, Bold, Italic, Font, Paragraph ],
+                    plugins: [ Essentials, Bold, Italic, Font, Paragraph, List ],
                     toolbar: {
                         items: [
                             'undo', 'redo', '|', 'bold', 'italic', '|',
-                            'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
+                            'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|', 'numberedList', 'bulletedList'
                         ]
                     }
                 } )
@@ -180,6 +184,9 @@
             "timeOut": "5000",
         };
     </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     @yield('scripts')
     <script>
