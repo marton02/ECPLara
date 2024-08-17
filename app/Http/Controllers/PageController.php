@@ -79,11 +79,21 @@ class PageController extends Controller
                 $otherPadloPages = Page::whereNotIn("id",$pageData->padlo ?? [])->where("category","padlo")->where("language",$page->language)->get();
 
                 foreach ($pageData->fal ?? [] as $key => $fal) {
-                    $pageData->fal[$key] = Page::find($fal);
+                    $pg = Page::find($fal);
+                    if (empty($pg)) {
+                        unset($pageData->fal[$key]);
+                        continue;
+                    }
+                    $pageData->fal[$key] = $pg;
                 }
 
                 foreach ($pageData->padlo ?? [] as $key => $padlo) {
-                    $pageData->padlo[$key] = Page::find($padlo);
+                    $pg = Page::find($padlo);
+                    if (empty($pg)) {
+                        unset($pageData->padlo[$key]);
+                        continue;
+                    }
+                    $pageData->padlo[$key] = $pg;
                 }
 
                 return view("pages.mainThemeShow",["page"=>$page, "pageData" => $pageData, "rawPageData" => $rawPageData, "otherFalPages"=>$otherFalPages, "otherPadloPages"=>$otherPadloPages]);

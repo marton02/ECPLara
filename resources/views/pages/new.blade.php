@@ -63,7 +63,6 @@
                         <label for="theme" class="form-label required">Kinézet</label>
                         <select id="theme" name="theme" placeholder="Válasszon kinézetet..." required class="form-select select2">
                             <option value="" class="d-none" selected>Válasszon kinézetet...</option>
-                            <option value="home" {{ old('theme')=='home' ? "selected" : "" }}>Főoldal</option>
                             <option value="product" {{ old('theme')=='product' ? "selected" : "" }}>Termék oldal</option>
                         </select>
                         <p class="text-sm mb-25">
