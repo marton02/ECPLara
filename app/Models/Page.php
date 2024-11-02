@@ -35,5 +35,9 @@ class Page extends Model
             "content"=>"json",
         ];
     }
+
+    public function carousels(){
+        return $this->hasMany(Carousel::class);
+    }
 }
 

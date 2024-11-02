@@ -158,7 +158,7 @@ class PageController extends Controller
             
             case 'product':{
                 $fields = $request->all();// Specify the keys you want to extract
-                $keysToExtract = ['lead', 'yturl', 'catalog', 'guide', 'guarantee', 'characteristic', 'pictos', 'technical', 'categories', 'calculator', 'webshop', 'map'];
+                $keysToExtract = ['lead', 'yturl', 'catalog', 'guide', 'guarantee', 'characteristic', 'pictos', 'technical', 'categories', 'calculator', 'webshop', 'map', 'composition', 'domestic_guarantee', 'commercial_guarantee'];
                 $pageData = (object)json_decode($page->content,true);
                 
                 // Filter the array to include only the specified keys

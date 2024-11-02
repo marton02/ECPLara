@@ -6,9 +6,10 @@ use App\Http\Middleware\language;
 use App\Http\Middleware\siteConfig;
 use Illuminate\Support\Facades\Auth;
 
-Route::middleware([language::class, siteConfig::class])->group(function () {
-    Route::get('/', [App\Http\Controllers\PublicSiteController::class, 'mainSite']);
-});
+Route::get('/en',[App\Http\Controllers\PublicSiteController::class, 'changeLanguage']);
+Route::get('/hu',[App\Http\Controllers\PublicSiteController::class, 'changeLanguage']);
+
+Route::get('/files/{slug}',[\App\Http\Controllers\DownloaderController::class,"download"]);
 
 Route::group([
     'prefix' => "admin",
@@ -39,6 +40,8 @@ Route::group([
             "letolthetotartalmak"=>"downloader",
         ]);
 
+        Route::resource("carousel",\App\Http\Controllers\CarouselController::class);
+
         Route::view('about', 'about')->name('about');
     
         Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
@@ -50,5 +53,7 @@ Route::group([
 });
 
 
-
-Route::get('files/{slug}',[\App\Http\Controllers\DownloaderController::class,"download"]);
+Route::middleware([language::class, siteConfig::class])->group(function () {
+    Route::get('/', [App\Http\Controllers\PublicSiteController::class, 'mainSite']);
+    Route::get('/{slug}',[App\Http\Controllers\PublicSiteController::class, 'showProduct']);
+});

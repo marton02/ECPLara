@@ -2,15 +2,63 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
+use App\Models\ProductGroup;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cookie;
 
 class PublicSiteController extends Controller
 {
 
     public function mainSite(){
 
-        return view('welcome');
+        $locale = $this->getLocale();
+
+        $data = Page::where("slug","home")->where("language",$locale)->first();
+
+        $content = json_decode($data->content);
+
+        foreach ($content as $type => $pageIds) {
+            $pages = [];
+            foreach ($pageIds as $id) {
+                $page = Page::find($id);
+                if (empty($page)) {
+                    continue;
+                }
+                $pages[] = $page;
+            }
+            $content->$type = $pages;
+        }
+
+        return view('welcome',["page"=>$data,"content"=>(object)$content]);
+    }
+
+    private function getLocale(){
+        return App::currentLocale() == "hu" ? "hun" : "eng";
+    }
+
+    public function changeLanguage(Request $request){
+        Cookie::make("language",substr($request->getRequestUri(),1),525948,"/");
+        return redirect()->back()->cookie("language",substr($request->getRequestUri(),1),525948);
+    }
+
+    public function showProduct($slug){
+        $page = Page::where("slug",$slug)->where("language",$this->getLocale())->first();
+
+        $content = json_decode($page->content);
+
+        $productCategories = ProductGroup::whereIn("id",$content->categories)->get();
+
+        foreach ($productCategories as $key => $category) {
+            $productCategories[$key]->name = $this->getLocale() == "hun" ? $category->name_hun : $category->name_eng;
+            $productCategories[$key]->subtitle = $this->getLocale() == "hun" ? $category->subtitle_hun : $category->subtitle_eng;
+            $productCategories[$key]->desc = $this->getLocale() == "hun" ? $category->desc_hun : $category->desc_eng;
+        }
+
+        $content->categories = $productCategories;
+
+        return view('product',["page"=>$page,"content"=>(object)$content]);
     }
 }

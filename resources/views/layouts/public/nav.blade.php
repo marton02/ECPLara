@@ -1,5 +1,5 @@
 <nav class="navbar navbar-expand-custom sticky-top bg-light">
-    <a class="navbar-brand ms-3 my-0 p-0" href="#">
+    <a class="navbar-brand ms-3 my-0 p-0" href="/">
         <img src="{{ Storage::url($menuLogo) }}" width="75%" alt="">
     </a>
     <div class="logo-text lang lang1"><a class="{{ App::currentLocale()=='hu' ? 'lngCur' : '' }}" href="/hu">HUN</a>/<a class="{{ App::currentLocale()=='en' ? 'lngCur' : '' }}" href="/en">ENG</a></div>
@@ -8,9 +8,9 @@
     </button>
     <div class="logo-text lang lang2"><a class="{{ App::currentLocale()=='hu' ? 'lngCur' : '' }}" href="/hu">HUN</a>/<a class="{{ App::currentLocale()=='en' ? 'lngCur' : '' }}" href="/en">ENG</a></div>
     <div class="collapse navbar-collapse mx-3" id="navbarNavAltMarkup">
-      <div class="navbar-nav nav-pills ms-auto">
-        <a class="nav-link mb-3" href="#falburkolatok">Falburkolatok</a>
-        <a class="nav-link mb-3" href="#padloburkolatok">Padlóburkolatok</a>
+      <div class="navbar-nav nav-pills ms-auto align-items-center">
+        <a class="nav-link" href="#{{__('navigation.wall_coverings_slug')}}">{{__('navigation.wall_coverings')}}</a>
+        <a class="nav-link" href="#{{__('navigation.floor_coverings_slug')}}">{{__('navigation.floor_coverings')}}</a>
       </div>
     </div>
 </nav>

@@ -222,7 +222,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3 w-100">
                         <label for="technical" class="form-label">Képkörhinta</label>
-                        <button class="btn primary-btn w-100 btn-hover" type="button">
+                        <button class="btn primary-btn w-100 btn-hover" type="button"  data-bs-toggle="modal" data-bs-target="#carouselModal">
                             Képkörhinta szerkesztése
                         </button>
                     </div>
@@ -257,8 +257,30 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="characteristic" class="form-label required">Termékjellemzők</label>
-                        <textarea class="form-control ckeditor" id="characteristic" name="characteristic">{{old('characteristic') ?? $pageData->characteristic ?? ''}}</textarea>
+                        <label for="composition" class="form-label required">Összetétel</label>
+                        <textarea class="form-control ckeditor" id="composition" name="composition">{{old('composition') ?? $pageData->composition ?? ''}}</textarea>
+                    </div>
+                </div>
+            </div>
+            <hr class="mb-3">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="domestic_guarantee" class="form-label">Háztartási garancia</label>
+                        <select id="domestic_guarantee" name="domestic_guarantee" class="form-select select2">
+                            <option value="" class="d-none"></option>
+                            <option value="y20" {{old('domestic_guarantee') == "y20" || ($pageData->domestic_guarantee ?? "") == "y20" ? "selected" : ""}}>20 év</option>
+                            <option value="y25" {{old('domestic_guarantee') == "y25" || ($pageData->domestic_guarantee ?? "") == "y25" ? "selected" : ""}}>25 év</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="commercial_guarantee" class="form-label">Kereskedelmi garancia</label>
+                        <select id="commercial_guarantee" name="commercial_guarantee" class="form-select select2">
+                            <option value="" class="d-none"></option>
+                            <option value="y10" {{old('commercial_guarantee') == "y10" || ($pageData->commercial_guarantee ?? "") == "y10" ? "selected" : ""}}>10 év</option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -305,8 +327,41 @@
     @csrf
 </form>
 
+@include('pages.carousel')
+
 
 @endsection
 
 @section('scripts')
+
+<script>
+    document.addEventListener("DOMContentLoaded",function(){
+        $(".delBtn").on("click",async function () {
+            var imgId = $(this).attr("data-img-id")
+
+            var url = "{{route('carousel.destroy',['carousel'=>'idComesHere'])}}"
+
+            url = url.replace("idComesHere",imgId)
+
+            var keres = await fetch(url,{
+                method: "delete",
+                headers: {
+                    'X-CSRF-TOKEN': "{{csrf_token()}}",
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({})
+            })
+
+            var valasz = await keres.json()
+            
+            if (valasz.state == "success") {
+                $(this).parent().parent().remove()
+                toastr.success('Kép sikeresen eltávolítva');
+            }else {
+                toastr.error('A kép eltávolítása közben hiba történt.');
+            }
+        })
+    })
+</script>
+
 @endsection

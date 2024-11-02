@@ -4,7 +4,6 @@
     <meta charset="UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{ config('app.name', 'Laravel') }}</title>
 
     <link rel="shortcut icon" href="{{ Storage::url($favicon) }}" type="image/x-icon">
 
@@ -38,9 +37,10 @@
             })
         });
     </script> -->
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
-    
+    <!-- <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="CookieDeclaration" src="https://consent.cookiebot.com/7f0258e1-7f3c-4638-b15f-bdb7927f6265/cd.js" type="text/javascript" async></script> -->
     @vite('resources/sass/app.scss')
+    <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 <body id="publicSite" data-bs-spy="scroll" data-bs-target="#navbar" data-bs-root-margin="0px 0px 0%" data-bs-smooth-scroll="true">
     @include('layouts.public.nav')
@@ -60,7 +60,9 @@
 
 
 <!-- ========= All Javascript files linkup ======== -->
-@vite('resources/js/app.js')
-<script src="{{ asset('js/main.js') }}"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+@vite('resources/js/public.js')
+@yield("scripts")
 </body>
 </html>

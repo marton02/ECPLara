@@ -30,6 +30,14 @@
 
 @import "default";
 
-@import "oldsite";
-
 @import "treeSortable";
+
+@import "carousel_edit";
+
+
+    
+ul, ol {
+    list-style-type: auto;
+}
+
+@import "oldsite";
