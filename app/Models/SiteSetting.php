@@ -15,7 +15,8 @@ class SiteSetting extends Model
         "value",
     ];
 
-    public function variable(){
+    public function variable()
+    {
         return $this->belongsTo(SiteSettingVariable::class);
     }
 }

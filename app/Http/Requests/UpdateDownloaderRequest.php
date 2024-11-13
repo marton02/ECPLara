@@ -32,7 +32,7 @@ class UpdateDownloaderRequest extends FormRequest
             "slug"=>[
                 "required",
                 "string",
-                Rule::unique('downloaders', 'slug')->ignore($currentModelId,"id"),
+                Rule::unique('downloaders', 'slug')->ignore($currentModelId, "id"),
             ],
             "file"=>[
                 "nullable",

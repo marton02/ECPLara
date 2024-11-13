@@ -14,7 +14,8 @@ class Carousel extends Model
         "page_id",
     ];
 
-    public function page(){
+    public function page()
+    {
         return $this->belongsTo(Page::class);
     }
 }

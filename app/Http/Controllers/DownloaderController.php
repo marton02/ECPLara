@@ -20,7 +20,7 @@ class DownloaderController extends Controller
             "Downloadables" => $downloadables,
         ];
 
-        return view('downloadables.index',$data);
+        return view('downloadables.index', $data);
     }
 
     /**
@@ -45,9 +45,9 @@ class DownloaderController extends Controller
 
         $downloadable = Downloader::create($fields);
 
-        notify()->success("Letölthető tartalom sikeresen létrehozva!","Siker!");
+        notify()->success("Letölthető tartalom sikeresen létrehozva!", "Siker!");
 
-        return redirect(route("letolthetotartalmak.show",["downloader"=>$downloadable]));
+        return redirect(route("letolthetotartalmak.show", ["downloader"=>$downloadable]));
     }
 
     /**
@@ -60,7 +60,7 @@ class DownloaderController extends Controller
             "downloadable" => $downloader,
         ];
 
-        return view('downloadables.show',$data);
+        return view('downloadables.show', $data);
     }
 
     /**
@@ -78,9 +78,9 @@ class DownloaderController extends Controller
 
         $downloader->update($fields);
 
-        notify()->success("Letölthető állomány sikeresen módosítva!","Siker!");
+        notify()->success("Letölthető állomány sikeresen módosítva!", "Siker!");
 
-        return redirect(route("letolthetotartalmak.show",["downloader"=>$downloader]));
+        return redirect(route("letolthetotartalmak.show", ["downloader"=>$downloader]));
     }
 
     /**
@@ -91,16 +91,17 @@ class DownloaderController extends Controller
         //
     }
 
-    public function download($slug){
+    public function download($slug)
+    {
         
-        $downloadable = Downloader::where("slug",$slug)->first();
+        $downloadable = Downloader::where("slug", $slug)->first();
 
-        if(empty($downloadable)){
-            abort(404,'Requested file not found');
+        if(empty($downloadable)) {
+            abort(404, 'Requested file not found');
         }
 
-        $fileName = $downloadable->name.".".explode(".",$downloadable->file)[1];
+        $fileName = $downloadable->name.".".explode(".", $downloadable->file)[1];
 
-        return Storage::download($downloadable->file,$fileName);
+        return Storage::download($downloadable->file, $fileName);
     }
 }

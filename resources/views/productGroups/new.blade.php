@@ -86,10 +86,20 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-12">
+                <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="image" class="form-label">Megjelenítendő kép</label>
                         <input class="form-control" type="file" id="image" name="image" required>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="packaging" class="form-label required">Kiszerelés</label>
+                        <select id="packaging" name="packaging" class="form-select select2" required>
+                            <option value="" class="d-none"></option>
+                            <option value="pb6" {{old('packaging') == "pb6" ? "selected" : ""}}>6 csempe dobozonként</option>
+                            <option value="pb10" {{old('packaging') == "pb10" ? "selected" : ""}}>10 csempe dobozonként</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-12">

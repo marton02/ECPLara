@@ -85,6 +85,11 @@
         color: black !important;
     }
 
+    .navbar-nav{
+        row-gap: 10px;
+        grid-row-gap: 10px;
+    }
+
 
     /*Nav custom breakpoint*/
     @media (min-width: 1225px) {

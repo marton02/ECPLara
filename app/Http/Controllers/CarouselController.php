@@ -32,12 +32,14 @@ class CarouselController extends Controller
     public function store(Request $request)
     {
 
-        $request->validate([
+        $request->validate(
+            [
             "photos" => [
                 "required",
                 "array",
             ]
-        ]);
+            ]
+        );
 
         foreach ($request->photos as $photo) {
             try {
@@ -56,11 +58,11 @@ class CarouselController extends Controller
             } catch (\Throwable $th) {
                 Log::error($th->getMessage());
                 notify()->error("Hiba történt a köthinta képfeltöltése közben");
-                return redirect()->route("oldalak.show",["page"=>$request->page_id]);
+                return redirect()->route("oldalak.show", ["page"=>$request->page_id]);
             }
         }
         notify()->success("Kép sikeresen feltöltve!");
-        return redirect()->route("oldalak.show",["page"=>$request->page_id]);
+        return redirect()->route("oldalak.show", ["page"=>$request->page_id]);
     }
 
     /**

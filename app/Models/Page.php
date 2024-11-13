@@ -36,7 +36,8 @@ class Page extends Model
         ];
     }
 
-    public function carousels(){
+    public function carousels()
+    {
         return $this->hasMany(Carousel::class);
     }
 }

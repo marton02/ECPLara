@@ -19,9 +19,11 @@ class ProductGroup extends Model
         "width",
         "height",
         "image",
+        "packaging"
     ];
 
-    public function products(){
-        return $this->hasMany(Product::class,"category_id");
+    public function products()
+    {
+        return $this->hasMany(Product::class, "category_id");
     }
 }

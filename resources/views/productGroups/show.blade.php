@@ -6,7 +6,7 @@
     <div class="row align-items-center">
         <div class="col-md-6">
             <div class="title mb-30">
-                <h2>{{$product->name}}</h2>
+                <h2>{{ $productGroup->name_hun }} / {{ $productGroup->name_eng }}</h2>
             </div>
         </div>
         <!-- end col -->
@@ -15,17 +15,17 @@
 </div>
 <!-- ========== title-wrapper end ========== -->
 
-<form action="{{route('termekek.update',['product'=>$product])}}" method="post" enctype="multipart/form-data">
+<form action="{{route('kategoriak.update',['productGroup'=>$productGroup])}}" method="post" enctype="multipart/form-data">
     <div class="card-style-3 mb-30">
         <div class="title mb-20 d-flex justify-content-between align-items-center">
             <h6>
-                {{$product->name}} adatai
+                Kategória szerkesztése
             </h6>
             <div class="buttons">
                 <button type="submit" class="btn primary-btn-outline">
                     Mentés
                 </button>
-                <a href="{{route('termekek.index')}}" class="btn secondary-btn">
+                <a href="{{route('kategoriak.index')}}" class="btn secondary-btn">
                     Mégsem
                 </a>
             </div>
@@ -34,100 +34,87 @@
             <div class="row">
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="name" class="form-label required">Termék neve</label>
-                        <input class="form-control" type="text" id="name" name="name" required value="{{ old('name') ?? $product->name }}">
+                        <label for="name_hun" class="form-label required">Magyar név</label>
+                        <input class="form-control" type="text" id="name_hun" name="name_hun" required value="{{ old('name_hun',$productGroup->name_hun) }}">
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="thumbnail" class="form-label">Termékkép</label>
-                        <input class="form-control" type="file" id="thumbnail" name="thumbnail">
-                        <p class="mt-2">
-                            <a target="_blank" href="{{ Storage::url($product->thumbnail) }}" class="d-inline-flex gap-1">
-                                Feltöltött kép megtekintése
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" stroke="none" stroke-width="1" class="d-inline">
-                                    <title>open-in-new</title>
-                                    <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                </svg>
-                            </a>
+                        <label for="name_eng" class="form-label required">Angol név</label>
+                        <input class="form-control" type="text" id="name_eng" name="name_eng" required value="{{ old('name_eng',$productGroup->name_eng) }}">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="subtitle_hun" class="form-label">Magyar cím alatt megjelenő szöveg</label>
+                        <textarea name="subtitle_hun" id="subtitle_hun" class="form-control ckeditor">{{ old('subtitle_hun',$productGroup->subtitle_hun) }}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="subtitle_eng" class="form-label">Angol cím alatt megjelenő szöveg</label>
+                        <textarea name="subtitle_eng" id="subtitle_eng" class="form-control ckeditor">{{ old('subtitle_eng',$productGroup->subtitle_eng) }}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="desc_hun" class="form-label required">Magyar leírás</label>
+                        <textarea name="desc_hun" id="desc_hun" class="form-control ckeditor" >{{ old('desc_hun',$productGroup->desc_hun) }}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="desc_eng" class="form-label required">Angol leírás</label>
+                        <textarea name="desc_eng" id="desc_eng" class="form-control ckeditor" >{{ old('desc_eng',$productGroup->desc_eng) }}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="width" class="form-label required">Szélesség (cm)</label>
+                        <input class="form-control" type="number" id="width" name="width" required value="{{ old('width',$productGroup->width) }}">
+                        <p class="text-sm mb-25">
+                            Az oldalon megjelenő kalkulátorban kerül felhasználásra.
                         </p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
-                    <div class="row align-items-center">
-                        <div class="col-12 col-md-7 m-0">
-                            <div class="form-check checkbox-style mb-20 me-5 d-flex gap-2 align-items-center">
-                                <input class="form-check-input" type="checkbox" value="1" id="visibleHun" name="visible_hun" {{ old('visible_hun')=="1" || $product->visible_hun ? "checked" : "" }}>
-                                <label class="form-check-label" for="visibleHun">
-                                    Magyar oldalon megjelenik
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-5 m-0 p-0">
-                            <div class="form-check checkbox-style mb-20 d-flex gap-2 align-items-center">
-                                <input class="form-check-input" type="checkbox" value="1" id="visibleEng" name="visible_eng" {{ old('visible_eng')=="1" || $product->visible_eng ? "checked" : "" }}>
-                                <label class="form-check-label" for="visibleEng">
-                                    Angol oldalon megjelenik
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row align-items-center">
-                        <div class="col-12 col-md-7 m-0">
-                            <div class="form-check checkbox-style mb-20 me-5 d-flex gap-2 align-items-center">
-                                <input class="form-check-input" type="checkbox" value="1" id="onSale" name="on_sale" {{ old('on_sale')=="1" || $product->on_sale ? "checked" : "" }}>
-                                <label class="form-check-label" for="onSale">
-                                    Akciós
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-5 m-0 p-0">
-                            <div class="form-check checkbox-style mb-20 d-flex gap-2 align-items-center">
-                                <input class="form-check-input" type="checkbox" value="1" id="discontinued" name="discontinued" {{ old('discontinued')=="1" || $product->discontinued ? "checked" : "" }}>
-                                <label class="form-check-label" for="discontinued">
-                                    Kifutó termék
-                                </label>
-                            </div>
-                        </div>
+                    <div class="mb-3">
+                        <label for="height" class="form-label required">Magasság (cm)</label>
+                        <input class="form-control" type="number" id="height" name="height" required value="{{ old('height',$productGroup->height) }}">
+                        <p class="text-sm mb-25">
+                            Az oldalon megjelenő kalkulátorban kerül felhasználásra.
+                        </p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="stock" class="form-label required">Készletinformáció</label>
-                        <select id="stock" name="stock" placeholder="Válasszon készletinformációt..." required class="form-select">
-                            <option value="" class="d-none" selected>Válasszon készletinformációt...</option>
-                            <option value="Készleten" {{ old('stock')=='Készleten' || $product->stock=='Készleten' ? "selected" : "" }}>Készleten</option>
-                            <option value="A készlet erejéig" {{ old('stock')=='A készlet erejéig' || $product->stock=='A készlet erejéig' ? "selected" : "" }}>A készlet erejéig</option>
-                            <option value="Nem elérhető" {{ old('stock')=='Nem elérhető' || $product->stock=='Nem elérhető' ? "selected" : "" }}>Nem elérhető</option>
+                        <label for="image" class="form-label">Megjelenítendő kép</label>
+                        <input class="form-control" type="file" id="image" name="image" >
+                        <p class="text-muted">Jelenleg feltöltött kép: <a href="{{ Storage::url($productGroup->image) }}" target="_blank"> {{ explode('/',$productGroup->image)[3] }} </a> </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="packaging" class="form-label required">Kiszerelés</label>
+                        <select id="packaging" name="packaging" class="form-select select2" required>
+                            <option value="" class="d-none"></option>
+                            <option value="pb6" {{old('packaging',($productGroup->packaging ?? "")) == "pb6" ? "selected" : ""}}>6 csempe dobozonként</option>
+                            <option value="pb10" {{old('packaging',($productGroup->packaging ?? "")) == "pb10" ? "selected" : ""}}>10 csempe dobozonként</option>
                         </select>
-                        <p class="text-sm mb-25">
-                            A beállított készletinformáció csak a magyar oldalon jelenik meg. 
-                        </p>
                     </div>
                 </div>
-                <div class="col-12 col-md-6">
-                    <div class="mb-3">
-                        <label for="unitPrice" class="form-label required">Csomagár</label>
-                        <input class="form-control" type="number" id="unitPrice" name="unit_price" required value="{{ old('unit_price') ?? $product->unit_price }}">
-                        <p class="text-sm mb-25">
-                            Csak a magyar oldalon jelenik meg. 
-                        </p>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6">
-                    <div class="mb-3">
-                        <label for="sqmPrice" class="form-label required">Négyzetméterenkénti ár</label>
-                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price" required value="{{ old('sqm_price') ?? $product->sqm_price }}">
-                        <p class="text-sm mb-25">
-                            Csak a magyar oldalon jelenik meg. 
-                        </p>
-                    </div>
+                <div class="col-12">
+                    <p>
+                        <i>
+                            A kategóriába a termékeket azok adatlapján adhatja hozzá.
+                        </i>
+                    </p>
                 </div>
             </div>
         </div>
     </div>
     @csrf
-    @method('put')
+    @method('PUT')
 </form>
 
 @endsection

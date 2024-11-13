@@ -42,7 +42,7 @@
     @vite('resources/sass/app.scss')
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
-<body id="publicSite" data-bs-spy="scroll" data-bs-target="#navbar" data-bs-root-margin="0px 0px 0%" data-bs-smooth-scroll="true">
+<body id="publicSite" >
     @include('layouts.public.nav')
 
     <div class="container-fluid px-0" id="content">

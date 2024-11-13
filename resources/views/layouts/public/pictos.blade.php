@@ -2,8 +2,8 @@
     @case('thick')
             <img class="float-lg-left mr-lg-3" src="{{asset('images/pictos/extrathin.png')}}">
             <div class="d-inline text-lg-left pictoText">
-                <h4>Extra vékony</h4>
-                <p>6,5 mm vastagság</p>
+                <h4>{{ __('pictos.extra_thin') }}</h4>
+                <p>{{ __('pictos.extra_thin_desc') }}</p>
             </div>
         
         @break
@@ -11,8 +11,8 @@
         
             <img class="float-lg-left mr-lg-3" src="{{asset('images/pictos/highResistance.png')}}">
             <div class="d-inline text-lg-left pictoText">
-                <h4>Magas ellenállóság</h4>
-                <p>Ütésálló</p>
+                <h4>{{ __('pictos.high_resistance') }}</h4>
+                <p>{{ __('pictos.high_resistance_desc') }}</p>
             </div>
         
         @break
@@ -20,8 +20,8 @@
         
             <img class="float-lg-left mr-lg-3" src="{{asset('images/pictos/fireBehavior.png')}}">
             <div class="d-inline text-lg-left pictoText">
-                <h4>Tűzálló C-s2, d0</h4>
-                <p>Alkalmas kereskedelmi helységekhez</p>
+                <h4>{{ __('pictos.fire_behavior') }}</h4>
+                <p>{{ __('pictos.fire_behavior_desc') }}</p>
             </div>
         
         @break
@@ -29,8 +29,8 @@
         
             <img class="float-lg-left mr-lg-3" src="{{asset('images/pictos/easyToCut.png')}}">
             <div class="d-inline text-lg-left pictoText">
-                <h4>Könnyű vághatóság</h4>
-                <p>Snitzerrel vágható</p>
+                <h4>{{ __('pictos.easy_to_cut') }}</h4>
+                <p>{{ __('pictos.easy_to_cut_desc') }}</p>
             </div>
         
         @break
@@ -38,8 +38,8 @@
         
             <img class="float-lg-left mr-lg-3" src="{{asset('images/pictos/waterResistant.png')}}">
             <div class="d-inline text-lg-left pictoText">
-                <h4>100% vízállóság</h4>
-				<p>100% nedvesség álló</p>
+                <h4>{{ __('pictos.water_Resistant') }}</h4>
+				<p>{{ __('pictos.water_Resistant_desc') }}</p>
             </div>
         
         @break

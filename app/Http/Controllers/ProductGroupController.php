@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProductGroupRequest;
 use App\Http\Requests\UpdateProductGroupRequest;
 use App\Models\ProductGroup;
+use Illuminate\Support\Facades\Storage;
 
 class ProductGroupController extends Controller
 {
@@ -20,7 +21,7 @@ class ProductGroupController extends Controller
             "ProductGroups" => $productGroups,
         ];
 
-        return view('productGroups.index',$data);
+        return view('productGroups.index', $data);
     }
 
     /**
@@ -44,9 +45,9 @@ class ProductGroupController extends Controller
 
         $productGroup = ProductGroup::create($fields);
 
-        notify()->success("Kategória sikeresen létrehozva!","Siker!");
+        notify()->success("Kategória sikeresen létrehozva!", "Siker!");
 
-        return redirect(route("kategoriak.index",["productGroup"=>$productGroup]));
+        return redirect(route("kategoriak.index"));
     }
 
     /**
@@ -54,7 +55,11 @@ class ProductGroupController extends Controller
      */
     public function show(ProductGroup $productGroup)
     {
-        //
+        $data = [
+            "productGroup" => $productGroup,
+        ];
+
+        return view('productGroups.show', $data);
     }
 
     /**
@@ -70,7 +75,22 @@ class ProductGroupController extends Controller
      */
     public function update(UpdateProductGroupRequest $request, ProductGroup $productGroup)
     {
-        //
+        $fields = $request->all();
+
+        if(!empty($request->file("image"))) {
+
+            Storage::delete(Storage::url($productGroup->image));
+
+            $image = $request->file("image")->store("public/images/prodgroups");
+    
+            $fields["image"] = $image;
+        }
+
+        $productGroup->update($fields);
+
+        notify()->success("Kategória sikeresen módosítva!", "Siker!");
+
+        return redirect(route("kategoriak.index"));
     }
 
     /**

@@ -22,7 +22,7 @@ class ProductController extends Controller
             "Products" => $products,
         ];
 
-        return view('products.index',$data);
+        return view('products.index', $data);
     }
 
     /**
@@ -34,7 +34,7 @@ class ProductController extends Controller
         $data = [
             "Categories" => $Categories,
         ];
-        return view('products.new',$data);
+        return view('products.new', $data);
     }
 
     /**
@@ -50,9 +50,9 @@ class ProductController extends Controller
 
         $product = Product::create($fields);
 
-        notify()->success("Termék sikeresen létrehozva!","Siker!");
+        notify()->success("Termék sikeresen létrehozva!", "Siker!");
 
-        return redirect(route("termekek.show",["product"=>$product]));
+        return redirect(route("termekek.show", ["product"=>$product]));
     }
 
     /**
@@ -67,7 +67,7 @@ class ProductController extends Controller
             "Categories" => $Categories,
         ];
 
-        return view('products.show',$data);
+        return view('products.show', $data);
     }
 
     /**
@@ -98,14 +98,14 @@ class ProductController extends Controller
 
         $product->update($fields);
 
-        if($fields["category_id"] == -1){
+        if($fields["category_id"] == -1) {
             $product->category_id = null;
             $product->save();
         }
 
-        notify()->success("Termék sikeresen módosítva!","Siker!");
+        notify()->success("Termék sikeresen módosítva!", "Siker!");
 
-        return redirect(route("termekek.show",["product"=>$product]));
+        return redirect(route("termekek.show", ["product"=>$product]));
     }
 
     /**
@@ -115,7 +115,7 @@ class ProductController extends Controller
     {
         $product->delete();
 
-        notify()->success("Termék sikeresen törölve!","Siker!");
+        notify()->success("Termék sikeresen törölve!", "Siker!");
 
         return redirect(route("termekek.index"));
     }

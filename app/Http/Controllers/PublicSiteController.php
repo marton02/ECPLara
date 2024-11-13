@@ -12,11 +12,12 @@ use Illuminate\Support\Facades\Cookie;
 class PublicSiteController extends Controller
 {
 
-    public function mainSite(){
+    public function mainSite()
+    {
 
         $locale = $this->getLocale();
 
-        $data = Page::where("slug","home")->where("language",$locale)->first();
+        $data = Page::where("slug", "home")->where("language", $locale)->first();
 
         $content = json_decode($data->content);
 
@@ -32,24 +33,27 @@ class PublicSiteController extends Controller
             $content->$type = $pages;
         }
 
-        return view('welcome',["page"=>$data,"content"=>(object)$content]);
+        return view('welcome', ["page"=>$data,"content"=>(object)$content]);
     }
 
-    private function getLocale(){
+    private function getLocale()
+    {
         return App::currentLocale() == "hu" ? "hun" : "eng";
     }
 
-    public function changeLanguage(Request $request){
-        Cookie::make("language",substr($request->getRequestUri(),1),525948,"/");
-        return redirect()->back()->cookie("language",substr($request->getRequestUri(),1),525948);
+    public function changeLanguage(Request $request)
+    {
+        Cookie::make("language", substr($request->getRequestUri(), 1), 525948, "/");
+        return redirect()->back()->cookie("language", substr($request->getRequestUri(), 1), 525948);
     }
 
-    public function showProduct($slug){
-        $page = Page::where("slug",$slug)->where("language",$this->getLocale())->first();
+    public function showProduct($slug)
+    {
+        $page = Page::where("slug", $slug)->where("language", $this->getLocale())->first();
 
         $content = json_decode($page->content);
 
-        $productCategories = ProductGroup::whereIn("id",$content->categories)->get();
+        $productCategories = ProductGroup::whereIn("id", $content->categories)->get();
 
         foreach ($productCategories as $key => $category) {
             $productCategories[$key]->name = $this->getLocale() == "hun" ? $category->name_hun : $category->name_eng;
@@ -59,6 +63,6 @@ class PublicSiteController extends Controller
 
         $content->categories = $productCategories;
 
-        return view('product',["page"=>$page,"content"=>(object)$content]);
+        return view('product', ["page"=>$page,"content"=>(object)$content]);
     }
 }
