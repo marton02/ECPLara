@@ -151,6 +151,8 @@
             Essentials,
             Bold,
             Italic,
+            Underline,
+            Alignment,
             Font,
             Paragraph,
             List
@@ -159,10 +161,10 @@
         document.querySelectorAll( 'textarea.ckeditor' ).forEach((e)=>{
             ClassicEditor
                 .create( e , {
-                    plugins: [ Essentials, Bold, Italic, Font, Paragraph, List ],
+                    plugins: [ Essentials, Bold, Italic, Underline, Alignment, Font, Paragraph, List ],
                     toolbar: {
                         items: [
-                            'undo', 'redo', '|', 'bold', 'italic', '|',
+                            'undo', 'redo', '|', 'bold', 'italic', 'underline', 'alignment', '|',
                             'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|', 'numberedList', 'bulletedList'
                         ]
                     }

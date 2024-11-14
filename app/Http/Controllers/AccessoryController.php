@@ -43,7 +43,7 @@ class AccessoryController extends Controller
 
         $fields["image"] = $image;
 
-        $productGroup = Accessory::create($fields);
+        Accessory::create($fields);
 
         notify()->success("Kiegészítő sikeresen létrehozva!", "Siker!");
 

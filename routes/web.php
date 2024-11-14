@@ -55,6 +55,10 @@ Route::group([
             $page->accessories()->detach($accessory);
             return ["state"=>"success"];
         })->name("kiegeszitok.removefrom");
+
+        Route::resource('ertesitesek',\App\Http\Controllers\AlertController::class)->parameters([
+            "ertesitesek"=>"alert",
+        ]);
     
         Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
     

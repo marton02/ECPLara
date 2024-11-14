@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Alert;
 use App\Models\SiteSetting;
 use Closure;
 use Illuminate\Http\Request;
@@ -121,6 +122,8 @@ class siteConfig
                 ->first();
         }
 
+        $alerts = Alert::where("start", "<=", date("Y-m-d H:i:s"))->where("end",">=", date("y-m-d H:i:s"))->where("language",$locale)->get();
+
         $data = [
             "menuLogo" => $menuLogo->value,
             "footerLogo" => $footerLogo->value,
@@ -131,6 +134,7 @@ class siteConfig
             "gdpr" => Storage::url($gdpr->value),
             "cookie" => Storage::url($cookie->value),
             "footerLegal" => $footerLegal->value,
+            "alerts" => $alerts,
         ];
 
         View::share($data);
