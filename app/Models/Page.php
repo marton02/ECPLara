@@ -40,5 +40,10 @@ class Page extends Model
     {
         return $this->hasMany(Carousel::class);
     }
+
+    public function accessories()
+    {
+        return $this->belongsToMany(Accessory::class);
+    }
 }
 

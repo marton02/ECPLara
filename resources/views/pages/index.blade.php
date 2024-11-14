@@ -71,9 +71,13 @@
                                                 <i class="lni lni-pencil"></i>
                                             </a>
                                             @if (!$page->is_protected)
-                                                <button class="text-danger">
-                                                    <i class="lni lni-trash-can"></i>
-                                                </button>
+                                                <form action="{{ route('oldalak.destroy',['page'=>$page]) }}" method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="text-danger">
+                                                        <i class="lni lni-trash-can"></i>
+                                                    </button>
+                                                </form>
                                             @endif
                                         </div>
                                     </td>

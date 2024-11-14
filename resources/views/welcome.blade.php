@@ -9,13 +9,16 @@
 @endsection
 
 @php
-    $card = 1;
+$card = 1;
 @endphp
 
 @section('content')
 
-<div class="divider" id="{{__('navigation.wall_coverings_slug')}}"></div>
-@foreach ($content->fal as $key=>$subPage)
+<div data-bs-spy="scroll" data-bs-target="#navbar" data-bs-smooth-scroll="true">
+
+
+    <div class="divider" id="{{__('navigation.wall_coverings_slug')}}"></div>
+    @foreach ($content->fal as $key=>$subPage)
     @if ($card%2!=0)
     <div class="row pt-5 wrap">
         <div class="col-12 col-lg-6 up">
@@ -27,7 +30,7 @@
                 <p class="text-justify">
                     {!! ((object)json_decode($subPage->content,true))->lead !!}
                 </p>
-                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">Tudjon meg többet</a>
+                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
             </div>
         </div>
     </div>
@@ -39,7 +42,7 @@
                 <p class="text-justify">
                     {!! ((object)json_decode($subPage->content,true))->lead !!}
                 </p>
-                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">Tudjon meg többet</a>
+                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
             </div>
         </div>
         <div class="col-12 col-lg-6 up">
@@ -49,12 +52,12 @@
     @endif
 
     @php
-        $card++;
+    $card++;
     @endphp
-@endforeach
+    @endforeach
 
-<div class="divider" id="{{__('navigation.floor_coverings_slug')}}"></div>
-@foreach ($content->padlo as $key=>$subPage)
+    <div class="divider" id="{{__('navigation.floor_coverings_slug')}}"></div>
+    @foreach ($content->padlo as $key=>$subPage)
     @if ($card%2!=0)
     <div class="row pt-5 wrap">
         <div class="col-12 col-lg-6 up">
@@ -66,7 +69,7 @@
                 <p class="text-justify">
                     {!! ((object)json_decode($subPage->content,true))->lead ?? "" !!}
                 </p>
-                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">Tudjon meg többet</a>
+                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
             </div>
         </div>
     </div>
@@ -78,7 +81,7 @@
                 <p class="text-justify">
                     {!! ((object)json_decode($subPage->content,true))->lead ?? "" !!}
                 </p>
-                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">Tudjon meg többet</a>
+                <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
             </div>
         </div>
         <div class="col-12 col-lg-6 up">
@@ -88,7 +91,8 @@
     @endif
 
     @php
-        $card++;
+    $card++;
     @endphp
-@endforeach
+    @endforeach
+</div>
 @endsection

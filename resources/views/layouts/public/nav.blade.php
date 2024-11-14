@@ -14,8 +14,12 @@
         <a class="nav-link" href="#{{__('navigation.characteristics_slug')}}">{{__('navigation.characteristics')}}</a>
         <a class="nav-link" href="#{{__('navigation.sizes_and_colours_slug')}}">{{__('navigation.sizes_and_colours')}}</a>
         <a class="nav-link" href="#{{__('navigation.composition_slug')}}">{{__('navigation.composition')}}</a>
-        <a class="nav-link" href="#{{__('navigation.accessories_slug')}}">{{__('navigation.accessories')}}</a>
-        <a class="nav-link" href="#{{__('navigation.calculator_slug')}}">{{__('navigation.calculator')}}</a>
+        @if (!empty($content->accessories) && count($content->accessories) != 0)
+          <a class="nav-link" href="#{{__('navigation.accessories_slug')}}">{{__('navigation.accessories')}}</a>
+        @endif
+        @if (!empty($content->accessories) && $content->calculator != 0)
+          <a class="nav-link" href="#{{__('navigation.calculator_slug')}}">{{__('navigation.calculator')}}</a>
+        @endif
         <a class="nav-link" href="#{{__('navigation.webshop_slug')}}">{{__('navigation.webshop')}}</a>
         <a class="nav-link" href="#{{__('navigation.contact_slug')}}">{{__('navigation.contact')}}</a>
       </div>

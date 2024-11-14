@@ -51,6 +51,10 @@ class PublicSiteController extends Controller
     {
         $page = Page::where("slug", $slug)->where("language", $this->getLocale())->first();
 
+        if (empty($page)) {
+            abort(404);
+        }
+
         $content = json_decode($page->content);
 
         $productCategories = ProductGroup::whereIn("id", $content->categories)->get();
@@ -61,7 +65,18 @@ class PublicSiteController extends Controller
             $productCategories[$key]->desc = $this->getLocale() == "hun" ? $category->desc_hun : $category->desc_eng;
         }
 
+        $accessories = [];
+
+        foreach ($page->accessories as $key => $accessory) {
+            $tmp = [];
+            $tmp["name"] = $this->getLocale() == "hun" ? $accessory->name_hun : $accessory->name_eng;
+            $tmp["desc"] = $this->getLocale() == "hun" ? $accessory->desc_hun : $accessory->desc_eng;
+            $tmp["image"] = $accessory->image;
+            $accessories[$key] = (object)$tmp;
+        }
+
         $content->categories = $productCategories;
+        $content->accessories = $accessories;
 
         return view('product', ["page"=>$page,"content"=>(object)$content]);
     }

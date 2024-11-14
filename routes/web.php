@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Middleware\language;
 use App\Http\Middleware\siteConfig;
+use App\Models\Accessory;
+use App\Models\Page;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/en',[App\Http\Controllers\PublicSiteController::class, 'changeLanguage']);
@@ -42,7 +44,17 @@ Route::group([
 
         Route::resource("carousel",\App\Http\Controllers\CarouselController::class);
 
-        Route::view('about', 'about')->name('about');
+        Route::resource("kiegeszitok",\App\Http\Controllers\AccessoryController::class)->parameters([
+            "kiegeszitok"=>"accessory",
+        ]);
+        Route::get("kiegeszitok/{accessory}/addto/{page}",function (Accessory $accessory, Page $page){
+            $page->accessories()->attach($accessory,["created_at"=>date("Y-m-d H:i:s"),"updated_at"=>date("Y-m-d H:i:s")]);
+            return ["state"=>"success"];
+        })->name("kiegeszitok.addto");
+        Route::get("kiegeszitok/{accessory}/removefrom/{page}",function (Accessory $accessory, Page $page){
+            $page->accessories()->detach($accessory);
+            return ["state"=>"success"];
+        })->name("kiegeszitok.removefrom");
     
         Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
     

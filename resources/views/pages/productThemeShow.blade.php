@@ -289,7 +289,7 @@
                 <div class="col-12">
                     <div class="mb-3 w-100">
                         <label for="technical" class="form-label">Kiegészítők</label>
-                        <button class="btn primary-btn w-100 btn-hover" type="button">
+                        <button class="btn primary-btn w-100 btn-hover" type="button"  data-bs-toggle="modal" data-bs-target="#accessoryModal">
                             Kiegészítők szerkesztése
                         </button>
                     </div>
@@ -327,6 +327,7 @@
     @csrf
 </form>
 
+@include('pages.accessory')
 @include('pages.carousel')
 
 
@@ -359,6 +360,48 @@
                 toastr.success('Kép sikeresen eltávolítva');
             }else {
                 toastr.error('A kép eltávolítása közben hiba történt.');
+            }
+        })
+        $(".accessoryActionBtn").on("click",async function () {
+            var accessoryId = $(this).attr("data-accessory-id")
+            var pageId = $(this).attr("data-page-id")
+
+            if ($(this).attr("data-action")=="add") {
+                var url = "{{route('kiegeszitok.addto',['accessory'=>'accessoryIdComesHere','page'=>'pageIdComesHere'])}}"
+            }else{
+                var url = "{{route('kiegeszitok.removefrom',['accessory'=>'accessoryIdComesHere','page'=>'pageIdComesHere'])}}"
+            }
+
+            url = url.replace("accessoryIdComesHere",accessoryId)
+            url = url.replace("pageIdComesHere",pageId)
+
+            var keres = await fetch(url,{
+                headers: {
+                    'X-CSRF-TOKEN': "{{csrf_token()}}",
+                    "Content-Type": "application/json",
+                },
+            })
+
+            var valasz = await keres.json()
+
+            if ($(this).attr("data-action")=="add") {
+                if (valasz.state == "success") {
+                    toastr.success('Kiegészítő sikeresen hozzáadva');
+                    $(this).attr("data-action","remove")
+                    $(this).text("Kiegészítő eltávolítása")
+                    $(this).toggleClass("btn-danger primary-btn")
+                }else {
+                    toastr.error('A kép eltávolítása közben hiba történt.');
+                }
+            }else{
+                if (valasz.state == "success") {
+                    toastr.success('Kiegészítő sikeresen eltávolítva');
+                    $(this).attr("data-action","add")
+                    $(this).text("Kiegészítő hozzáadása")
+                    $(this).toggleClass("btn-danger primary-btn")
+                }else {
+                    toastr.error('A kép eltávolítása közben hiba történt.');
+                }
             }
         })
     })

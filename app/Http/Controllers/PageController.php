@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
+use App\Models\Accessory;
 use App\Models\Page;
 use App\Models\ProductGroup;
 use Illuminate\Support\Facades\Storage;
@@ -101,9 +102,10 @@ class PageController extends Controller
             
             case 'product':
                 $ProductGroups = ProductGroup::all();
+                $accessories = Accessory::all();
                 $pageData = json_decode($page->content,true);
                 //dd((object)$pageData);
-                return view("pages.productThemeShow",["page"=>$page,"productGroups" => $ProductGroups,"pageData"=>(object)$pageData]);
+                return view("pages.productThemeShow",["page"=>$page,"productGroups" => $ProductGroups,"pageData"=>(object)$pageData,"Accessories"=>$accessories]);
                 break;
         }
     }
@@ -214,6 +216,18 @@ class PageController extends Controller
      */
     public function destroy(Page $page)
     {
-        //
+        if ($page->is_protected) {
+
+            notify()->error("Védett oldal nem törölhető!","Hiba!");
+    
+            return redirect(route("oldalak.index"));
+        }
+
+        $page->delete();
+
+        notify()->success("Oldal sikeresen törölve!","Siker!");
+
+        return redirect(route("oldalak.index"));
+
     }
 }

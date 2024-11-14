@@ -135,82 +135,32 @@
 		</div>
 	</section><!--Composition END-->
 
+	@if (!empty($content->accessories) && count($content->accessories) != 0)
 	<section class="divider" id="{{__('navigation.accessories_slug')}}">
 		<div class="row pt-5 Head"><!--Accessories-->
 			<h2 class="">{{ __('product.accessories') }}</h2>
 		</div>
 		<div class="row justify-content-center">
-			<div class="col-lg-6 col-12 mb-md-5">
-				<img class="float-left" src="./img/icons/angle-15x15.png">
-				<div class="d-inline float-left text-left pictoText accessories">
-					<h6 class="access-head">Multifunkcionális sarok profil</h6>
-					<ul>
-						<li>
-							PVC-vel borított alumíniumból
-						</li>
-						<li>
-							100% nedvesség álló
-						</li>
-					</ul>
-					<p>Méret: 15x15x2700mm</p>
-					<p><u><b>Ár:</b> 6.600,-/szál</u></p>
+			@foreach ($content->accessories as $accessory)
+				<div class="col-lg-6 col-12 mb-md-5">
+					<div class="row">
+						<div class="col-12 col-md-6">
+							<img class="float-left" src="{{ Storage::url($accessory->image) }}">
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="d-inline float-left text-left pictoText accessories">
+								<h6 class="access-head">{{ $accessory->name }}</h6>
+								{!! $accessory->desc !!}
+							</div>
+						</div>
+					</div>
 				</div>
-			</div>
-			<div class="col-lg-6 col-12 mb-md-5">
-				<img class="float-left" src="./img/icons/angle-8x20.png">
-				<div class="d-inline float-left text-left pictoText accessories">
-					<h6 class="access-head">Végzáró profil</h6>
-					<ul>
-						<li>
-							PVC-vel borított alumíniumból
-						</li>
-						<li>
-							100% nedvesség álló
-						</li>
-					</ul>
-					<p>Méret: 8x20x2000mm</p>
-					<p><u><b>Ár:</b> 4.400,-/szál</u></p>
-				</div>
-			</div>
-			<div class="col-lg-6 col-12 mt-lg-2">
-				<img class="float-left" width="77px" src="./img/icons/silicone.jpg">
-				<div class="d-inline float-left text-left pictoText accessories">
-					<h6 class="access-head">V-Line szilikon</h6>
-					<ul>
-						<li>
-							Építőragasztó, ideális nedves felületekre
-						</li>
-						<li>
-							Extra erős, gyorsan szárad
-						</li>
-						<li>
-							Optimális munkateljesítmény
-						</li>
-					</ul>
-					<p>Kapacitás: 290 ml</p>
-					<p>Kiadósság: 3 - 4 m<sup>2</sup>/tubus</p>
-					<p>Szín: szürke</p>
-					<p><u><b>Ár:</b> 3.200,-/db</u></p>
-				</div>
-			</div>
-			<div class="col-lg-6 col-12 mt-lg-2">
-				<img class="float-left" width="117.75px" src="./img/icons/primer.jpg">
-				<div class="d-inline float-left text-left pictoText accessories">
-					<h6 class="access-head">V-line Alapozó</h6>
-					<ul>
-						<li>
-							Speciális alapozó padlókhoz és falakhoz az optimális tapadás biztosítására
-						</li>
-					</ul>
-					<p>Kapacitás: 850 ml</p>
-					<p>Kiadósság: Kb. 10 m<sup>2</sup></p>
-					<p><u><b>Ár:</b> 3.850,-/db</u></p>
-				</div>
-			</div>
+			@endforeach
 		</div>
 	</section><!--Accessories END-->
+	@endif
 
-	@if($content->calculator==1)
+	@if(!empty($content->calculator) && $content->calculator==1)
 	<section class="divider" id="{{__('navigation.calculator_slug')}}">
 		<div class="row pt-5 Head"><!--Calculator-->
 			<h2 class="mb-0">{{ __('product.calculator') }}</h2>
