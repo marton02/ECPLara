@@ -89,6 +89,10 @@ class siteConfig
                 ->first();
         }
 
+        $opening = SiteSetting::where("language", $locale)
+            ->whereRelation("variable","name","OPENING_HOURS")
+            ->first();
+
         $gdpr = SiteSetting::where("language", $locale)
             ->whereRelation("variable","name","GDPR")
             ->first();
@@ -131,6 +135,7 @@ class siteConfig
             "location" => $location->value,
             "phone" => $phone->value,
             "email" => $email->value,
+            "opening" => $opening?->value,
             "gdpr" => Storage::url($gdpr->value),
             "cookie" => Storage::url($cookie->value),
             "footerLegal" => $footerLegal->value,

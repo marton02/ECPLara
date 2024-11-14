@@ -620,4 +620,10 @@
         max-height: 350px;
     }
 
+    .input-group-text.required::after{
+        color: #d70e0e;
+        content: "*";
+        padding-left: 4px;
+      }
+
 }

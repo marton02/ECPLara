@@ -71,5 +71,6 @@ Route::group([
 
 Route::middleware([language::class, siteConfig::class])->group(function () {
     Route::get('/', [App\Http\Controllers\PublicSiteController::class, 'mainSite']);
+    Route::post("sendEmail",[\App\Http\Controllers\PublicEmailController::class,'sendEmail'])->name("public.sendemail");
     Route::get('/{slug}',[App\Http\Controllers\PublicSiteController::class, 'showProduct']);
 });

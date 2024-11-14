@@ -40,6 +40,8 @@
     <!-- <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
     <script id="CookieDeclaration" src="https://consent.cookiebot.com/7f0258e1-7f3c-4638-b15f-bdb7927f6265/cd.js" type="text/javascript" async></script> -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script async src="https://www.google.com/recaptcha/api.js"></script>
     @vite('resources/sass/app.scss')
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>

@@ -9,7 +9,7 @@
 @endsection
 
 @section('content')
-<div data-bs-spy="scroll" data-bs-target="#navbar"  data-bs-smooth-scroll="true">
+<div data-bs-spy="scroll" data-bs-target="#navbar" data-bs-smooth-scroll="true">
 
 	<section id="intro">
 		<div class="row justify-content-around"><!--Introduction-->
@@ -142,19 +142,19 @@
 		</div>
 		<div class="row justify-content-center">
 			@foreach ($content->accessories as $accessory)
-				<div class="col-lg-6 col-12 mb-md-5">
-					<div class="row">
-						<div class="col-12 col-md-6">
-							<img class="float-left" src="{{ Storage::url($accessory->image) }}">
-						</div>
-						<div class="col-12 col-md-6">
-							<div class="d-inline float-left text-left pictoText accessories">
-								<h6 class="access-head">{{ $accessory->name }}</h6>
-								{!! $accessory->desc !!}
-							</div>
+			<div class="col-lg-6 col-12 mb-md-5">
+				<div class="row">
+					<div class="col-12 col-md-6">
+						<img class="float-left" src="{{ Storage::url($accessory->image) }}">
+					</div>
+					<div class="col-12 col-md-6">
+						<div class="d-inline float-left text-left pictoText accessories">
+							<h6 class="access-head">{{ $accessory->name }}</h6>
+							{!! $accessory->desc !!}
 						</div>
 					</div>
 				</div>
+			</div>
 			@endforeach
 		</div>
 	</section><!--Accessories END-->
@@ -181,6 +181,76 @@
 		<div class="row justify-content-center">
 			<div class="col-12 col-sm-6 col-md-3">
 				<a href="{{ $content->webshop }}" class="btn btn-dark d-block">{{ __('product.go_to_webshop') }}</a>
+			</div>
+		</div>
+	</section>
+	<section class="divider" id="{{__('navigation.contact_slug')}}">
+		<div class="row pt-5 Head"><!--Webshop-->
+			<h2 class="mb-4">{{ __('product.contact') }}</h2>
+		</div>
+
+		<div class="row">
+			<div class="col-12 col-lg-6 down mt-lg-0 mt-5 text-end">
+				<h4>
+					<i class="material-icons">business</i>
+					{{ __('contact.registered_office_address') }}
+				</h4>
+				<p>
+					{{ $location }}
+				</p>
+				<h4 class="mt-3">
+					<i class="material-icons">call</i>
+					{{__('contact.phone')}}
+				</h4>
+				{!! implode("<br />",explode(', ',$phone)) !!}
+				<h4 class="mt-3">
+					<i class="material-icons">email</i>
+					{{__('contact.email')}}
+				</h4>
+				<p>
+					{{ $email }}
+				</p>
+				@if (!empty($opening))
+				<h4 class="mt-3">
+					<i class="material-icons">calendar_today</i>
+					{{__('contact.opening')}}
+				</h4>
+				{!! $opening !!}
+				@endif
+			</div>
+			<div class="col-12 col-lg-6 up">
+				@if (!empty($errors) && count($errors) > 0)
+					<div class="alert alert-danger px-5" role="alert">
+						<ul>
+							{!! implode('', $errors->all('<li>:message</li>')) !!}
+						</ul>
+					</div>
+				@endif
+				<form method="POST" action="{{ route('public.sendemail') }}">
+					<div class="input-group mb-2">
+						<span class="input-group-text required" id="name">{{__('contact.name')}}</span>
+						<input type="text" class="form-control" name="name" required aria-label="Default" aria-describedby="name" value="{{ old('name') }}" required>
+					</div>
+					<div class="input-group mb-2">
+						<span class="input-group-text required" id="email">{{__('contact.email')}}</span>
+						<input type="email" class="form-control" name="email" required aria-label="Default" aria-describedby="email" value="{{ old('email') }}" required>
+					</div>
+					<div class="input-group mb-2">
+						<span class="input-group-text" id="phone">{{__('contact.phone')}}</span>
+						<input type="phone" class="form-control" name="phone" aria-label="Default" aria-describedby="phone" value="{{ old('phone') }}">
+					</div>
+					<div class="input-group mb-2">
+						<span class="input-group-text required" id="subject">{{__('contact.subject')}}</span>
+						<input type="text" class="form-control" name="subject" required aria-label="Default" aria-describedby="subject" value="{{ old('subject') }}" required>
+					</div>
+					<div class="input-group mb-2">
+						<span class="input-group-text required" id="message">{{__('contact.message')}}</span>
+						<textarea class="form-control" aria-label="Default" name="message" required aria-describedby="message" required>{{ old('message') }}</textarea>
+					</div>
+					<div class="g-recaptcha mb-2" data-sitekey={{config('services.recaptcha.key')}}></div>
+					<input type="submit" class="btn btn-dark float-right" value="{{__('contact.send')}}">
+					@csrf
+				</form>
 			</div>
 		</div>
 	</section>
