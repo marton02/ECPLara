@@ -68,5 +68,9 @@ class PublicEmailController extends Controller
             $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
         }
 
+        notify()->success("Email sikeresen elküldve!");
+
+        return redirect(back());
+
     }
 }
