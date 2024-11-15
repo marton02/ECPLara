@@ -123,9 +123,6 @@
                                 <option value="{{$category->id}}" {{ old('category_id')==$category->id ? "selected" : "" }}>{{$category->name_hun}} / {{$category->name_eng}}</option>
                             @endforeach
                         </select>
-                        <p class="text-sm mb-25">
-                            A beállított készletinformáció csak a magyar oldalon jelenik meg. 
-                        </p>
                     </div>
                 </div>
             </div>

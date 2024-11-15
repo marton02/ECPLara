@@ -180,7 +180,7 @@
 		</div>
 		<div class="row justify-content-center">
 			<div class="col-12 col-sm-6 col-md-3">
-				<a href="{{ $content->webshop }}" class="btn btn-dark d-block">{{ __('product.go_to_webshop') }}</a>
+				<a href="{{ $content->webshop }}" class="btn btn-dark d-block" target="_blank">{{ __('product.go_to_webshop') }}</a>
 			</div>
 		</div>
 	</section>
