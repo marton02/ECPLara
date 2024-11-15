@@ -20,8 +20,9 @@ class ProfileController extends Controller
 
         auth()->user()->update(
             [
-            'name' => $request->name,
-            'email' => $request->email,
+                'name' => $request->name,
+                'email' => $request->email,
+                'is_notifiable' => $request->is_notifiable ?? false,
             ]
         );
 

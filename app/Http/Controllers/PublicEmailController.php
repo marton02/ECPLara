@@ -62,8 +62,11 @@ class PublicEmailController extends Controller
             "phone" => $request->phone,
         ];
 
-        $user = User::find(1);
+        $users = User::where('is_notifiable',true)->get();
 
-        $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+        foreach ($users as $key => $user) {
+            $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+        }
+
     }
 }
