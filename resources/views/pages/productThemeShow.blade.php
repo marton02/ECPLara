@@ -64,7 +64,12 @@
                         <label for="thumbnail" class="form-label">Fejléckép</label>
                         <input class="form-control" type="file" id="thumbnail" name="thumbnail">
                         <p>
-                            Feltöltött állomány: <a target="_blank" href="{{ Storage::url($page->thumbnail) }}">{{explode('/',$page->thumbnail)[3]}}</a>
+                            Feltöltött állomány:
+                            @if (empty($page->thumbnail))
+                                <i>Még nem töltött fel képet...</i>
+                            @else
+                                <a target="_blank" href="{{ Storage::url($page->thumbnail) }}">{{explode('/',$page->thumbnail)[3]}}</a>
+                            @endif
                         </p>
                     </div>
                 </div>
@@ -73,7 +78,12 @@
                         <label for="home_thumbnail" class="form-label">Főoldalon megjelenő kép</label>
                         <input class="form-control" type="file" id="home_thumbnail" name="home_thumbnail">
                         <p>
-                            Feltöltött állomány: <a target="_blank" href="{{ Storage::url($page->home_thumbnail) }}">{{explode('/',$page->home_thumbnail)[3]}}</a>
+                            Feltöltött állomány:
+                            @if (empty($page->home_thumbnail))
+                                <i>Még nem töltött fel képet...</i>
+                            @else
+                                <a target="_blank" href="{{ Storage::url($page->home_thumbnail) }}">{{explode('/',$page->home_thumbnail)[3]}}</a>
+                            @endif
                         </p>
                     </div>
                 </div>
