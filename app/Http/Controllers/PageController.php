@@ -123,17 +123,21 @@ class PageController extends Controller
      */
     public function update(UpdatePageRequest $request, Page $page)
     {
-        $slugInLanguage = Page::where("slug",$request->slug)->where("language",$request->language)->whereNot("id",$page->id)->first();
 
-        if (!empty($slugInLanguage)) {
-            notify()->error("A megadott slug és nyelv páros már létezik!","Létező oldal!");
-            return redirect(back())
-                        ->withInput();
+        if (!empty($request->slug)) {
+            $slugInLanguage = Page::where("slug",$request->slug)->where("language",$request->language)->whereNot("id",$page->id)->first();
+    
+            if (!empty($slugInLanguage)) {
+                notify()->error("A megadott slug és nyelv páros már létezik!","Létező oldal!");
+                return redirect(back())
+                            ->withInput();
+            }
+            
+            $page->slug = $request->slug;
         }
 
         $page->name = $request->name;
         $page->language = $request->language;
-        $page->slug = $request->slug;
 
         if (!empty($request->thumbnail)) {
             Storage::delete(Storage::url($page->thumbnail));

@@ -52,7 +52,7 @@
                         <label for="slug" class="form-label required">Slug</label>
                         <div class="input-group">
                             <span class="input-group-text" id="slug-addon">https://{{$_SERVER['HTTP_HOST']}}/</span>
-                            <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ $page->slug }}">
+                            <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ $page->slug }}" readonly disabled>
                         </div>
                         <p class="text-sm mb-25">
                             Az oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie!
