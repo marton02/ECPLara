@@ -9,7 +9,7 @@
                 @break
             @case("pb10")
                 <img src="{{asset('images/packaging/stack-10.png')}}">
-                <p class="thumbDesc descrip"> {{ __('packages.pb6') }} </p>
+                <p class="thumbDesc descrip"> {{ __('packages.pb10') }} </p>
                 @break
                 
         @endswitch($category)
