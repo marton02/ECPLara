@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="width" class="form-label required">Szélesség (cm)</label>
+                        <label for="width" class="form-label required">Szélesség (mm)</label>
                         <input class="form-control" type="number" id="width" name="width" required value="{{ old('width') }}">
                         <p class="text-sm mb-25">
                             Az oldalon megjelenő kalkulátorban kerül felhasználásra.
@@ -79,7 +79,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="height" class="form-label required">Magasság (cm)</label>
+                        <label for="height" class="form-label required">Magasság (mm)</label>
                         <input class="form-control" type="number" id="height" name="height" required value="{{ old('height') }}">
                         <p class="text-sm mb-25">
                             Az oldalon megjelenő kalkulátorban kerül felhasználásra.
