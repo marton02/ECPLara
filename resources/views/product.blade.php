@@ -31,7 +31,7 @@
 					@endif
 				</div>
 			</div>
-			<div class="col-lg-6 d-flex align-items-center col-12 bg-black text-white mt-lg-0 mt-5" id="introduction">
+			<div class="col-lg-6 col-12 bg-black text-white mt-lg-0 mt-5" id="introduction">
 				{!! $content->lead !!}
 			</div>
 		</div> <!--Introduction END-->
