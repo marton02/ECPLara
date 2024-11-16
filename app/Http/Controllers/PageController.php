@@ -56,7 +56,7 @@ class PageController extends Controller
         }
 
         $fields["thumbnail"] = $thumbnail;
-        $fields["content"] = "";
+        $fields["content"] = "{\n    \"lead\": \"\",\n    \"characteristic\": \"\",\n    \"pictos\": [],\n    \"categories\": [],\n    \"composition\": \"\",\n    \"domestic_guarantee\": \"\",\n    \"commercial_guarantee\": \"\",\n    \"calculator\": \"0\",\n    \"webshop\": \"https:\\/\\/walldecor3d.co.uk\\/\",\n    \"map\": null,\n    \"layer_image\": \"\",\n    \"carousel\": [],\n    \"accessories\": []\n}";
 
         $page = Page::create($fields);
 
@@ -182,6 +182,8 @@ class PageController extends Controller
 
                 $partialArray['carousel'] = $pageData->carousel ?? [];
 
+                $partialArray['categories'] = $partialArray['categories'] ?? [];
+                
                 $partialArray['accessories'] = $pageData->accessories ?? [];
 
 
