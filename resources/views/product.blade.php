@@ -45,7 +45,9 @@
 						@include('layouts.public.pictos')
 					</div>
 					@endforeach
-					<a class="btn btn-dark d-none d-lg-inline mt-3" target="_blank" href="./files/technicalData.pdf">{{ __("product.technical_data") }}</a>
+					@if (!empty($content->technical))
+						<a class="btn btn-dark d-none d-lg-inline mt-3" target="_blank" href="{{$content->technical}}">{{ __("product.technical_data") }}</a>
+					@endif
 				</div>
 			</div>
 			<div class="col-12 col-lg-6 up">
