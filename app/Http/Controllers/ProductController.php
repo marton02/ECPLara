@@ -48,6 +48,10 @@ class ProductController extends Controller
 
         $fields["thumbnail"] = $thumbnail;
 
+        if ($fields["category_id"] == -1) {
+            $fields["category_id"] = null;
+        }
+
         $product = Product::create($fields);
 
         notify()->success("Termék sikeresen létrehozva!", "Siker!");
