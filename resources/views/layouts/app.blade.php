@@ -42,7 +42,7 @@
     <aside class="sidebar-nav-wrapper">
         <div class="navbar-logo">
             <a href="{{ route('home') }}">
-                <img src="{{ asset('images/logo/logo.svg') }}" alt="logo" />
+                <img src="{{ asset('images/logo/cc.svg') }}" alt="logo" />
             </a>
         </div>
         <nav class="sidebar-nav">
