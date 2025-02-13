@@ -13,28 +13,34 @@
 
 	<section id="intro">
 		<div class="row justify-content-around"><!--Introduction-->
-			<div class="col-12 col-lg-6">
-				@if (!empty($content->yturl))
-				<div class="embed-responsive embed-responsive-16by9">
-					<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore"></iframe>
+			@if (!empty($content->yturl))
+				<div class="col-12 col-lg-6">
+					<div class="embed-responsive embed-responsive-16by9">
+						<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore"></iframe>
+					</div>
 				</div>
-				@endif
-				<div class="text-center @if(empty($content->yturl)) mt-5 @endif">
-					@if (!empty($content->catalog))
-					<a class="btn btn-dark mt-3" href="{{$content->catalog}}" target="blank">{{ __("product.catalog") }}</a><br>
-					@endif
-					@if (!empty($content->guide))
-					<a class="btn btn-dark mt-3" href="{{$content->guide}}" target="blank">{{ __("product.installation_guide") }}</a><br>
-					@endif
-					@if (!empty($content->guarantee))
-					<a class="btn btn-dark mt-3" href="{{$content->guarantee}}" target="blank">{{ __("product.guarantee_conditions") }}</a><br>
-					@endif
-				</div>
-			</div>
-			<div class="col-lg-6 col-12 bg-black text-white mt-lg-0 mt-5" id="introduction">
+			@endif
+			<div class="@if (!empty($content->yturl)) col-lg-6 @else col-lg-10 @endif col-12 bg-black text-white mt-lg-0 mt-5" id="introduction">
 				{!! $content->lead !!}
 			</div>
 		</div> <!--Introduction END-->
+		<div class="row justify-content-around mt-5">
+			@if (!empty($content->catalog))
+			<div class="col text-center">
+				<a class="btn btn-dark mt-3" href="{{$content->catalog}}" target="blank">{{ __("product.catalog") }}</a>
+			</div>
+			@endif
+			@if (!empty($content->guide))
+			<div class="col text-center">
+				<a class="btn btn-dark mt-3" href="{{$content->guide}}" target="blank">{{ __("product.installation_guide") }}</a>
+			</div>
+			@endif
+			@if (!empty($content->guarantee))
+			<div class="col text-center">
+				<a class="btn btn-dark mt-3" href="{{$content->guarantee}}" target="blank">{{ __("product.guarantee_conditions") }}</a>
+			</div>
+			@endif
+		</div>
 	</section>
 	<section class="divider" id="{{__('navigation.characteristics_slug')}}">
 		<div class="row pt-5 wrap"><!--Characteristics-->
