@@ -526,11 +526,41 @@
         border-color: #5d657b;
         border-style: solid;
         border-width: 1px;
+
+
+        position: relative;
+
+    }
+
+    .imgCont .img-wrapper {
+        position: relative;
+        display: inline-block;
     }
     
     .imgCont .img:hover {
         opacity: 0.7;
     }
+
+    .ribbon {
+        position: absolute;
+        top: 10px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        background-color: red;
+        transform: rotate(-45deg);
+    }
+    
+    .ribbon-left {
+        left: -10px;
+    }
+    
+    .ribbon-right {
+        right: -10px;
+        background-color: green;
+    }
+
     
     /* The Modal (background) */
     

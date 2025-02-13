@@ -109,13 +109,22 @@
 			@foreach ($category->products as $product)
 
 			<div class="thumb col-6 col-md-4 col-lg-2 imgCont">
-				<div class="img" data-src="{{Storage::url($product->thumbnail)}}"></div>
+				<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
+				</div>
 				<p class="thumbDesc">
-					{{$product->name}}<br>
 					@if (App::getLocale()=="hu")
-					<i><span class="text-success">{{$product->stock}}</span></i><br>
-					<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
-					<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
+						@if ($product->on_sale == 1)
+							<span class="text-danger">AKCIÓ</span> -
+						@endif
+						{{$product->name}}<br>
+						@if ($product->discontinued == 1)
+							<span class="text-danger">KIFUTÓ TERMÉK!</span><br>
+						@endif
+						<i><span class="text-success">{{$product->stock}}</span></i><br>
+						<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
+						<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
+					@else
+						{{$product->name}}
 					@endif
 				</p>
 			</div>
