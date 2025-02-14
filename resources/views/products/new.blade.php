@@ -89,7 +89,7 @@
                             <option value="" class="d-none" selected>Válasszon készletinformációt...</option>
                             <option value="Készleten" {{ old('stock')=='Készleten' ? "selected" : "" }}>Készleten</option>
                             <option value="A készlet erejéig" {{ old('stock')=='A készlet erejéig' ? "selected" : "" }}>A készlet erejéig</option>
-                            <option value="Rendelésre" {{ old('stock')=='Rendelésre' || $product->stock=='Rendelésre' ? "selected" : "" }}>Rendelésre</option>
+                            <option value="Rendelésre" {{ old('stock')=='Rendelésre' ? "selected" : "" }}>Rendelésre</option>
                             <option value="Nem elérhető" {{ old('stock')=='Nem elérhető' ? "selected" : "" }}>Nem elérhető</option>
                         </select>
                         <p class="text-sm mb-25">
