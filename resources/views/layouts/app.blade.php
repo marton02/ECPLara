@@ -6,8 +6,8 @@
     <script type="importmap">
         {
             "imports": {
-                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/42.0.1/ckeditor5.js",
-                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/42.0.1/"
+                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/44.2.1/ckeditor5.js",
+                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/44.2.1/"
             }
         }
     </script>
@@ -23,7 +23,7 @@
     <link href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css" />
     @vite('resources/sass/app.scss')
 
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/42.0.1/ckeditor5.css" />
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/44.2.1/ckeditor5.css" />
 
 
 
@@ -146,33 +146,248 @@
     <script src="{{ asset('js/treeSortable.js') }}"></script>
     @vite('resources/js/app.js')
     <script src="{{ asset('js/main.js') }}"></script>
+
     <script type="module">
         import {
             ClassicEditor,
-            Essentials,
+            Autoformat,
+            AutoImage,
+            Autosave,
+            BlockQuote,
             Bold,
+            Emoji,
+            Essentials,
+            FindAndReplace,
+            Heading,
+            ImageBlock,
+            ImageCaption,
+            ImageEditing,
+            ImageInline,
+            ImageInsert,
+            ImageInsertViaUrl,
+            ImageResize,
+            ImageStyle,
+            ImageTextAlternative,
+            ImageToolbar,
+            ImageUpload,
+            ImageUtils,
+            Indent,
+            IndentBlock,
             Italic,
-            Underline,
-            Alignment,
-            Font,
+            Link,
+            LinkImage,
+            List,
+            ListProperties,
+            MediaEmbed,
+            Mention,
             Paragraph,
-            List
+            PasteFromOffice,
+            SimpleUploadAdapter,
+            SpecialCharacters,
+            SpecialCharactersArrows,
+            SpecialCharactersCurrency,
+            SpecialCharactersEssentials,
+            SpecialCharactersLatin,
+            SpecialCharactersMathematical,
+            SpecialCharactersText,
+            Table,
+            TableCaption,
+            TableCellProperties,
+            TableColumnResize,
+            TableProperties,
+            TableToolbar,
+            TextTransformation,
+            TodoList,
+            Underline
         } from 'ckeditor5';
 
-        document.querySelectorAll( 'textarea.ckeditor' ).forEach((e)=>{
-            ClassicEditor
-                .create( e , {
-                    plugins: [ Essentials, Bold, Italic, Underline, Alignment, Font, Paragraph, List ],
-                    toolbar: {
-                        items: [
-                            'undo', 'redo', '|', 'bold', 'italic', 'underline', 'alignment', '|',
-                            'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|', 'numberedList', 'bulletedList'
+        const editorConfig = {
+            toolbar: {
+                items: [
+                    'findAndReplace',
+                    '|',
+                    'heading',
+                    '|',
+                    'bold',
+                    'italic',
+                    'underline',
+                    '|',
+                    'emoji',
+                    'specialCharacters',
+                    'link',
+                    'insertImage',
+                    'mediaEmbed',
+                    'insertTable',
+                    'blockQuote',
+                    '|',
+                    'bulletedList',
+                    'numberedList',
+                    'todoList',
+                    'outdent',
+                    'indent'
+                ],
+                shouldNotGroupWhenFull: false
+            },
+            plugins: [
+                Autoformat,
+                AutoImage,
+                Autosave,
+                BlockQuote,
+                Bold,
+                Emoji,
+                Essentials,
+                FindAndReplace,
+                Heading,
+                ImageBlock,
+                ImageCaption,
+                ImageEditing,
+                ImageInline,
+                ImageInsert,
+                ImageInsertViaUrl,
+                ImageResize,
+                ImageStyle,
+                ImageTextAlternative,
+                ImageToolbar,
+                ImageUpload,
+                ImageUtils,
+                Indent,
+                IndentBlock,
+                Italic,
+                Link,
+                LinkImage,
+                List,
+                ListProperties,
+                MediaEmbed,
+                Mention,
+                Paragraph,
+                PasteFromOffice,
+                SimpleUploadAdapter,
+                SpecialCharacters,
+                SpecialCharactersArrows,
+                SpecialCharactersCurrency,
+                SpecialCharactersEssentials,
+                SpecialCharactersLatin,
+                SpecialCharactersMathematical,
+                SpecialCharactersText,
+                Table,
+                TableCaption,
+                TableCellProperties,
+                TableColumnResize,
+                TableProperties,
+                TableToolbar,
+                TextTransformation,
+                TodoList,
+                Underline
+            ],
+            heading: {
+                options: [
+                    {
+                        model: 'paragraph',
+                        title: 'Paragraph',
+                        class: 'ck-heading_paragraph'
+                    },
+                    {
+                        model: 'heading1',
+                        view: 'h1',
+                        title: 'Heading 1',
+                        class: 'ck-heading_heading1'
+                    },
+                    {
+                        model: 'heading2',
+                        view: 'h2',
+                        title: 'Heading 2',
+                        class: 'ck-heading_heading2'
+                    },
+                    {
+                        model: 'heading3',
+                        view: 'h3',
+                        title: 'Heading 3',
+                        class: 'ck-heading_heading3'
+                    },
+                    {
+                        model: 'heading4',
+                        view: 'h4',
+                        title: 'Heading 4',
+                        class: 'ck-heading_heading4'
+                    },
+                    {
+                        model: 'heading5',
+                        view: 'h5',
+                        title: 'Heading 5',
+                        class: 'ck-heading_heading5'
+                    },
+                    {
+                        model: 'heading6',
+                        view: 'h6',
+                        title: 'Heading 6',
+                        class: 'ck-heading_heading6'
+                    }
+                ]
+            },
+            image: {
+                toolbar: [
+                    'toggleImageCaption',
+                    'imageTextAlternative',
+                    '|',
+                    'imageStyle:inline',
+                    'imageStyle:wrapText',
+                    'imageStyle:breakText',
+                    '|',
+                    'resizeImage'
+                ]
+            },
+            language: 'hu',
+            licenseKey: "{{ env('CKEDITOR_LICENSE_KEY') }}",
+            link: {
+                addTargetToExternalLinks: true,
+                defaultProtocol: 'https://',
+                decorators: {
+                    toggleDownloadable: {
+                        mode: 'manual',
+                        label: 'Downloadable',
+                        attributes: {
+                            download: 'file'
+                        }
+                    }
+                }
+            },
+            list: {
+                properties: {
+                    styles: true,
+                    startIndex: true,
+                    reversed: true
+                }
+            },
+            mention: {
+                feeds: [
+                    {
+                        marker: '@',
+                        feed: [
+                            /* See: https://ckeditor.com/docs/ckeditor5/latest/features/mentions.html */
                         ]
                     }
-                } )
-                .then( /* ... */ )
-                .catch( /* ... */ );
-        })
+                ]
+            },
+            placeholder: 'Type or paste your content here!',
+            table: {
+                contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
+            },
+            simpleUpload: {
+                // The URL that the images are uploaded to.
+                uploadUrl: "{{ route('ckeditor.upload') }}",
+                // Enable the XMLHttpRequest.withCredentials property.
+                withCredentials: false,
+
+                // Headers sent along with the XMLHttpRequest to the upload server.
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                }
+            },
+        };
+
+        document.querySelectorAll('textarea.ckeditor').forEach((editor) => {
+            ClassicEditor.create(editor, editorConfig);
+        });
     </script>
 
     <!-- Laravel Notify -->
