@@ -14,9 +14,8 @@ class UploadController extends Controller
             $extension = $request->file('upload')->getClientOriginalExtension();
             $fileName = $fileName . '_' . time() . '.' . $extension;
 
-            $request->file('upload')->store("public/media");
-
-            $url = asset('media/' . $fileName);
+            $url = $request->file('upload')->store("public/media");
+            
             return response()->json(['fileName' => $fileName, 'uploaded'=> 1, 'url' => $url]);
         } else{
             return response()->json(['uploaded'=> 0, 'error' => ['message' => 'Hiba történt a fájl feltöltése közben']]);
