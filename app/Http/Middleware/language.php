@@ -18,7 +18,7 @@ class language
     public function handle(Request $request, Closure $next): Response
     {
 
-        $locale = Cookie::get("language",substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2));
+        $locale = Cookie::get("language",substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? "en", 0, 2));
 
         App::setLocale($locale);
 
