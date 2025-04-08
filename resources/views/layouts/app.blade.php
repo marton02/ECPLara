@@ -238,6 +238,7 @@
                 Essentials,
                 FindAndReplace,
                 Heading,
+                Image,
                 ImageBlock,
                 ImageCaption,
                 ImageEditing,
@@ -277,7 +278,26 @@
                 TableToolbar,
                 TextTransformation,
                 TodoList,
-                Underline
+                Underline,
+                function CustomImageClassPlugin(editor) {
+                    editor.conversion.for('downcast').elementToElement({
+                        model: 'imageBlock',
+                        view: (modelElement, { writer }) => {
+                            const figure = writer.createContainerElement('figure', { class: 'image' });
+                            const img = writer.createEmptyElement('img', { class: 'img-fluid' });
+
+                            writer.insert(writer.createPositionAt(figure, 0), img);
+                            return figure;
+                        }
+                    });
+
+                    editor.conversion.for('downcast').elementToElement({
+                        model: 'imageInline',
+                        view: (modelElement, { writer }) => {
+                            return writer.createEmptyElement('img', { class: 'img-fluid' });
+                        }
+                    });
+                }
             ],
             heading: {
                 options: [
@@ -334,7 +354,7 @@
                     'imageStyle:breakText',
                     '|',
                     'resizeImage'
-                ]
+                ],
             },
             language: 'hu',
             licenseKey: "{{ env('CKEDITOR_LICENSE_KEY') }}",

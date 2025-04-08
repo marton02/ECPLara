@@ -47,7 +47,7 @@
 			<div class="col-12 col-lg-6 down charPicto p-5">
 				<div class="row justify-content-md-around">
 					@foreach ($content->pictos as $picto)
-					<div class="col-6 col-md-4 col-lg-12 my-lg-2 d-flex align-items-center gap-3">
+					<div class="col-12 my-2 mt-md-1 col-lg-12 my-lg-2 d-flex align-items-center gap-3">
 						@include('layouts.public.pictos')
 					</div>
 					@endforeach
@@ -264,7 +264,9 @@
 						<span class="input-group-text required" id="message">{{__('contact.message')}}</span>
 						<textarea class="form-control" aria-label="Default" name="message" required aria-describedby="message" required>{{ old('message') }}</textarea>
 					</div>
-					<div class="g-recaptcha mb-2" data-sitekey={{config('services.recaptcha.key')}}></div>
+					@if (!empty(config('services.recaptcha.key')))
+						<div class="g-recaptcha mb-2" data-sitekey="{{ config('services.recaptcha.key') }}"></div>
+					@endif
 					<input type="submit" class="btn btn-dark float-right" value="{{__('contact.send')}}">
 					@csrf
 				</form>
@@ -284,8 +286,10 @@
 
 @section('scripts')
 <script>
-	document.addEventListener("DOMContentLoaded", function() {
-		const carousel = new bootstrap.Carousel('#exampleCarousel')
-	})
+	@if (!empty($page->carousels) && count($page->carousels)>0)
+		document.addEventListener("DOMContentLoaded", function() {
+			const carousel = new bootstrap.Carousel('#exampleCarousel')
+		})
+	@endif
 </script>
 @endsection
