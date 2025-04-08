@@ -54,7 +54,7 @@
                 @yield('heroText')
             </div>
         </div>
-        <div class="container">
+        <div class="container-fluid px-0">
             @yield('content')
         </div>
     </div>
