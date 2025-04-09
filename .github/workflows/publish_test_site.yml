@@ -73,7 +73,7 @@ jobs:
           echo "Running post-deployment commands..."
           ssh -o StrictHostKeyChecking=no -p 65002 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "
             cd /home/u121561884/domains/easycoverpro.com/public_html/teszt &&
-            composer install --no-dev &&
+            composer2 install --no-dev &&
             php artisan migrate &&
             ln -s /home/u121561884/domains/easycoverpro.com/public_html/teszt/storage/app/public /home/u121561884/domains/easycoverpro.com/public_html/teszt/public/storage &&
             echo 'Deployment Completed Successfully'
