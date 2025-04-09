@@ -53,20 +53,28 @@
 	<div class="container">
 		<section class="divider" id="{{__('navigation.characteristics_slug')}}">
 			<div class="row pt-5 wrap"><!--Characteristics-->
-				<div class="col-12 col-lg-6 down charPicto p-5">
-					<div class="row justify-content-md-around">
-						@foreach ($content->pictos as $picto)
-						<div class="col-12 my-2 mt-md-1 col-lg-12 my-lg-2 d-flex align-items-center gap-3">
-							@include('layouts.public.pictos')
+				@if (!empty($content->pictos) || !empty($content->technical))
+					<div class="col-12 col-lg-6 down charPicto p-5">
+						<div class="row justify-content-md-around">
+							@if (!empty($content->pictos))
+								@foreach ($content->pictos as $picto)
+								<div class="col-12 my-2 mt-md-1 col-lg-12 my-lg-2 d-flex align-items-center gap-3">
+									@include('layouts.public.pictos')
+								</div>
+								@endforeach
+							@endif
+							@if (!empty($content->technical))
+								<a class="btn btn-dark d-none d-lg-inline mt-3" target="_blank" href="{{$content->technical}}">{{ __("product.technical_data") }}</a>
+							@endif
 						</div>
-						@endforeach
-						@if (!empty($content->technical))
-							<a class="btn btn-dark d-none d-lg-inline mt-3" target="_blank" href="{{$content->technical}}">{{ __("product.technical_data") }}</a>
-						@endif
 					</div>
-				</div>
-				<div class="col-12 col-lg-6 up">
+					<div class="col-12 col-lg-6 up">
+				@else
+					<div class="col-12">
+				@endif
+				@if (!empty($content->characteristic))
 					<h2>{{ __('product.characteristics') }}</h2>
+				@endif
 					{!! $content->characteristic !!}
 					@if (!empty($page->carousels) && count($page->carousels)>0)
 					<div id="exampleCarousel" class="carousel slide eltol">
@@ -144,21 +152,27 @@
 		<!--Sizes and Types END-->
 
 		<section class="divider" id="{{__('navigation.composition_slug')}}">
-			<div class="row pt-5 Head"><!--Composition-->
-				<h2 class="mb-0">{{ __('product.composition') }}</h2>
-			</div>
-			<div class="row pt-2">
-				<img class="col-12 col-lg-6" width="50%" src="{{Storage::url($content->layer_image)}}" style="mix-blend-mode: multiply;">
-				<div class="col-12 col-lg-6">
-					{!! $content->composition ?? "" !!}
-					<div class="row justify-content-around">
-						@include('layouts.public.warranty')
+			@if (!empty($content->composition) || !empty($content->layer_image))
+				<div class="row pt-5 Head"><!--Composition-->
+					<h2 class="mb-0">{{ __('product.composition') }}</h2>
+				</div>
+				<div class="row pt-2">
+					@if (!empty($content->layer_image))
+						<img class="col-12 col-lg-6" width="50%" src="{{Storage::url($content->layer_image)}}" style="mix-blend-mode: multiply;">
+						<div class="col-12 col-lg-6">
+					@else
+						<div class="col-12">
+					@endif
+						{!! $content->composition ?? "" !!}
+						<div class="row justify-content-around">
+							@include('layouts.public.warranty')
+						</div>
 					</div>
 				</div>
-			</div>
-			<div class="row pt-3 justify-content-around">
-				@include('layouts.public.packaging')
-			</div>
+				<div class="row pt-3 justify-content-around">
+					@include('layouts.public.packaging')
+				</div>
+			@endif
 		</section><!--Composition END-->
 
 		@if (!empty($content->accessories) && count($content->accessories) != 0)
