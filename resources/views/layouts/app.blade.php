@@ -150,6 +150,7 @@
     <script type="module">
         import {
             ClassicEditor,
+            Alignment,
             Autoformat,
             AutoImage,
             Autosave,
@@ -211,6 +212,7 @@
                     'bold',
                     'italic',
                     'underline',
+                    'alignment',
                     '|',
                     'emoji',
                     'specialCharacters',
@@ -229,6 +231,7 @@
                 shouldNotGroupWhenFull: false
             },
             plugins: [
+                Alignment,
                 Autoformat,
                 AutoImage,
                 Autosave,
