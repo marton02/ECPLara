@@ -48,6 +48,8 @@ class PageController extends Controller
 
         $fields = $request->all();
 
+        $fields["theme"] = "product";
+
         $thumbnail = $request->file("thumbnail")->store("public/images/heros");
 
         if (!empty($request->homeThumbnail)) {
@@ -58,7 +60,18 @@ class PageController extends Controller
         $fields["thumbnail"] = $thumbnail;
         $fields["content"] = "{\n    \"lead\": \"\",\n    \"characteristic\": \"\",\n    \"pictos\": [],\n    \"categories\": [],\n    \"composition\": \"\",\n    \"domestic_guarantee\": \"\",\n    \"commercial_guarantee\": \"\",\n    \"calculator\": \"0\",\n    \"webshop\": \"https:\\/\\/walldecor3d.co.uk\\/\",\n    \"map\": null,\n    \"layer_image\": \"\",\n    \"carousel\": [],\n    \"accessories\": []\n}";
 
+
+
         $page = Page::create($fields);
+
+        $home = Page::where("theme","home")->where("language",$request->language)->first();
+
+        if (!empty($home)) {
+            $homeData = json_decode($home->content,true);
+            $homeData[$request->category][] = $page->id;
+            $home->content = json_encode($homeData, JSON_PRETTY_PRINT);
+            $home->save();
+        }
 
         notify()->success("Oldal sikeresen létrehozva!","Siker!");
 

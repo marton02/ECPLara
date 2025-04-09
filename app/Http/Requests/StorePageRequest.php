@@ -38,10 +38,10 @@ class StorePageRequest extends FormRequest
                 "required",
                 "string"
             ],
-            "theme"=>[
+            "category"=>[
                 "required",
                 "string",
-                "in:home,product"
+                "in:fal,padlo"
             ],
             "thumbnail"=>[
                 "required",

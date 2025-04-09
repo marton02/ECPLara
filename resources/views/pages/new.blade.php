@@ -60,14 +60,12 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="theme" class="form-label required">Kinézet</label>
-                        <select id="theme" name="theme" placeholder="Válasszon kinézetet..." required class="form-select select2">
-                            <option value="" class="d-none" selected>Válasszon kinézetet...</option>
-                            <option value="product" {{ old('theme')=='product' ? "selected" : "" }}>Termék oldal</option>
+                        <label for="category" class="form-label required">Oldal kategóriája</label>
+                        <select id="category" name="category" placeholder="Válasszon kategóriát..." required class="form-select select2">
+                            <option value="" class="d-none" selected>Válasszon kategóriát...</option>
+                            <option value="fal" {{ old('category')=='fal' || ($page->category ?? "" ) == 'fal' ? "selected" : "" }}>Falburkolatok</option>
+                            <option value="padlo" {{ old('category')=='padlo' || ($page->category ?? "" ) == 'padlo' ? "selected" : "" }}>Padlóburkolatok</option>
                         </select>
-                        <p class="text-sm mb-25">
-                            A kinézet később nem módosítható!
-                        </p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
