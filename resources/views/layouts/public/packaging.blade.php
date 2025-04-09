@@ -1,5 +1,5 @@
 @foreach ($content->categories as $category)
-    
+    @if (!empty($category->packaging))
     <div class="col-6 col-md-4 stacks">
         <h5 class="stacks-head mb-2">{{$category->name}}</h5>
         @switch($category->packaging)
@@ -14,4 +14,5 @@
                 
         @endswitch($category)
     </div>
+    @endif
 @endforeach
