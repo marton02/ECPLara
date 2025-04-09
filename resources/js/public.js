@@ -39,4 +39,25 @@ $(document).ready(function() {
         modalImg.src = $(this).attr("data-src")
         modalImg.alt = this.alt + "-full";
     });
+
+    $("figure.image > img").each(function() {
+        $(this).addClass("img-fluid");
+    });
+
+    $("figure.image").each(function() {
+        if($(this).hasClass("image-style-align-center")){
+            $(this).addClass("text-center");
+            $(this).removeClass("image-style-align-center");
+        }else{
+            if($(this).hasClass("image-style-align-left")){
+                $(this).addClass("text-start");
+                $(this).removeClass("image-style-align-left");
+            }else{
+                if($(this).hasClass("image-style-align-right")){
+                    $(this).addClass("text-end");
+                    $(this).removeClass("image-style-align-right");
+                }
+            }
+        }
+    });
 })
