@@ -46,7 +46,7 @@ class UpdateProductRequest extends FormRequest
             "stock"=>[
                 "required",
                 "string",
-                "in:Készleten,A készlet erejéig,Nem elérhető"
+                "in:Készleten,A készlet erejéig,Nem elérhető,Rendelésre"
             ],
             "unit_price"=>[
                 "required",
