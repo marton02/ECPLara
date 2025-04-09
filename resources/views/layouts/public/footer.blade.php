@@ -61,7 +61,7 @@
 			<!-- Footer Links end -->
 			<!-- Copyright start -->
 			<div class="footer-copyright bg-secondary text-center py-3">© 2024 Copyright: 
-				<a href="http://easycoverpro.com"> www.easycoverpro.com</a><br>All rights reserved. Coded By: <a href="https://linktr.ee/molmar">Molnár Márton</a>
+				<a href="http://easycoverpro.com"> www.easycoverpro.com</a><br>All rights reserved. Coded By: <a href="https://cybrcrime.hu">CybrCrime</a>
 			</div>
 			<!-- Copyright end -->
 		</footer>
