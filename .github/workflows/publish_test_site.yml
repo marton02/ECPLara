@@ -1,0 +1,77 @@
+name: Publish-to-test
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_frontend:
+    name: build frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+
+      - name: npm install and build
+        run: |
+          npm install
+          npm run build
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          path: public/build
+          retention-days: 1
+          overwrite: true
+          include-hidden-files: true
+
+  deploy_app:
+    name: Deploy application
+    runs-on: ubuntu-latest
+    needs: build_frontend
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: ./build
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.8.1
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Deploy Files to Server
+        run: |
+          echo "Cleaning up target directory..."
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/app &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/bootstrap &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/config &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/database &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/lang &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/public &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/resources &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/routes &&
+            rm -rf /home/u121561884/domains/easycoverpro.com/public_html/teszt/vendor &&
+            rm -f /home/u121561884/domains/easycoverpro.com/public_html/teszt/composer.json &&
+            rm -f /home/u121561884/domains/easycoverpro.com/public_html/teszt/composer.lock
+          "
+
+          echo "Copying repository files to the server..."
+          scp -r ./build/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u121561884/domains/easycoverpro.com/public_html/teszt/public/build/
+          scp -r ./app ./bootstrap ./config ./database ./lang ./public ./resources ./routes ./vendor ./composer.json ./composer.lock ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u121561884/domains/easycoverpro.com/public_html/teszt/
+
+          echo "Running post-deployment commands..."
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "
+            cd /home/u121561884/domains/easycoverpro.com/public_html/teszt &&
+            composer install --no-dev &&
+            php artisan migrate &&
+            ln -s /home/u121561884/domains/easycoverpro.com/public_html/teszt/storage/app/public /home/u121561884/domains/easycoverpro.com/public_html/teszt/public/storage &&
+            echo 'Deployment Completed Successfully'
+          "
