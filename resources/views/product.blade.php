@@ -120,7 +120,9 @@
 				<span class="col-12 col-lg-6 text-left">
 					{!! $category->desc !!}
 				</span>
-				<img src="{{Storage::url($category->image)}}" class="img col-12 col-lg-6 SaTPic">
+				<span class="col-12 col-lg-6">
+				<img src="{{Storage::url($category->image)}}" class="img-fluid" alt="{{$category->name}}">
+				</span>
 			</div>
 			<div class="row mt-5">
 				@foreach ($category->products as $product)
