@@ -160,6 +160,7 @@
             Essentials,
             FindAndReplace,
             Heading,
+            Image,
             ImageBlock,
             ImageCaption,
             ImageEditing,
@@ -201,6 +202,44 @@
             TodoList,
             Underline
         } from 'ckeditor5';
+
+        function CustomImageClassPlugin(editor) {
+            editor.conversion.for('downcast').elementToElement({
+                model: 'imageBlock',
+                view: (modelElement, { writer }) => {
+                    const alignment = modelElement.getAttribute('alignment');
+                    const figureClasses = ['image'];
+                    const imgClasses = ['img-fluid'];
+
+                    // Add alignment classes
+                    if (alignment === 'center') {
+                        figureClasses.push('text-center');
+                    } else if (alignment === 'right') {
+                        figureClasses.push('float-end');
+                    } else if (alignment === 'left') {
+                        figureClasses.push('float-start');
+                    }
+
+                    const figure = writer.createContainerElement('figure', {
+                        class: figureClasses.join(' ')
+                    });
+
+                    const img = writer.createEmptyElement('img', {
+                        class: imgClasses.join(' ')
+                    });
+
+                    writer.insert(writer.createPositionAt(figure, 0), img);
+                    return figure;
+                }
+            });
+
+            editor.conversion.for('downcast').elementToElement({
+                model: 'imageInline',
+                view: (modelElement, { writer }) => {
+                    return writer.createEmptyElement('img', { class: 'img-fluid' });
+                }
+            });
+        }
 
         const editorConfig = {
             toolbar: {
@@ -282,86 +321,26 @@
                 TextTransformation,
                 TodoList,
                 Underline,
-                function CustomImageClassPlugin(editor) {
-                    editor.conversion.for('downcast').elementToElement({
-                        model: 'imageBlock',
-                        view: (modelElement, { writer }) => {
-                            const figure = writer.createContainerElement('figure', { class: 'image' });
-                            const img = writer.createEmptyElement('img', { class: 'img-fluid' });
-
-                            writer.insert(writer.createPositionAt(figure, 0), img);
-                            return figure;
-                        }
-                    });
-
-                    editor.conversion.for('downcast').elementToElement({
-                        model: 'imageInline',
-                        view: (modelElement, { writer }) => {
-                            return writer.createEmptyElement('img', { class: 'img-fluid' });
-                        }
-                    });
-                }
             ],
-            heading: {
-                options: [
-                    {
-                        model: 'paragraph',
-                        title: 'Paragraph',
-                        class: 'ck-heading_paragraph'
-                    },
-                    {
-                        model: 'heading1',
-                        view: 'h1',
-                        title: 'Heading 1',
-                        class: 'ck-heading_heading1'
-                    },
-                    {
-                        model: 'heading2',
-                        view: 'h2',
-                        title: 'Heading 2',
-                        class: 'ck-heading_heading2'
-                    },
-                    {
-                        model: 'heading3',
-                        view: 'h3',
-                        title: 'Heading 3',
-                        class: 'ck-heading_heading3'
-                    },
-                    {
-                        model: 'heading4',
-                        view: 'h4',
-                        title: 'Heading 4',
-                        class: 'ck-heading_heading4'
-                    },
-                    {
-                        model: 'heading5',
-                        view: 'h5',
-                        title: 'Heading 5',
-                        class: 'ck-heading_heading5'
-                    },
-                    {
-                        model: 'heading6',
-                        view: 'h6',
-                        title: 'Heading 6',
-                        class: 'ck-heading_heading6'
-                    }
-                ]
-            },
             image: {
+                styles: [
+                    { name: 'alignLeft', title: 'Align Left', className: 'text-start' },
+                    { name: 'alignCenter', title: 'Align Center', className: 'text-center' },
+                    { name: 'alignRight', title: 'Align Right', className: 'text-end' }
+                ],
                 toolbar: [
                     'toggleImageCaption',
                     'imageTextAlternative',
                     '|',
-                    'imageStyle:inline',
-                    'imageStyle:wrapText',
-                    'imageStyle:breakText',
+                    'imageStyle:alignLeft',
+                    'imageStyle:alignCenter',
+                    'imageStyle:alignRight',
                     '|',
                     'resizeImage'
-                ],
+                ]
             },
             language: 'hu',
-            licenseKey: "{{ env('CKEDITOR_LICENSE_KEY') }}",
-            link: {
+            licenseKey: "{{ env('CKEDITOR_LICENSE_KEY') }}", link: {
                 addTargetToExternalLinks: true,
                 defaultProtocol: 'https://',
                 decorators: {
