@@ -1,4 +1,4 @@
-name: Publish-to-test
+name: Publish-to-prod
 
 on:
   push:
