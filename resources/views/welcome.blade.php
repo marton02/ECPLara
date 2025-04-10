@@ -22,8 +22,11 @@ $card = 1;
         @foreach ($content->fal as $key=>$subPage)
         @if ($card%2!=0)
         <div class="row pt-5 wrap">
-            <div class="col-12 col-lg-6 up">
-                <a href="{{url($subPage->slug)}}"><img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"></a>
+            <div class="col-12 col-lg-6 up p-0">
+                <a href="{{url($subPage->slug)}}">
+                    {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                </a>
             </div>
             <div class="col-12 col-lg-6 charPicto p-5 down">
                 <div class="row justify-content-md-around text-left p-5 p-lg-0">
@@ -46,8 +49,11 @@ $card = 1;
                     <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
                 </div>
             </div>
-            <div class="col-12 col-lg-6 up">
-                <a href="{{url($subPage->slug)}}"><img src="{{ Storage::url($subPage->home_thumbnail) }}" class="img-fluid"></a>
+            <div class="col-12 col-lg-6 up p-0">
+                <a href="{{url($subPage->slug)}}">
+                    {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                </a>
             </div>
         </div>
         @endif
@@ -61,8 +67,11 @@ $card = 1;
         @foreach ($content->padlo as $key=>$subPage)
         @if ($card%2!=0)
         <div class="row pt-5 wrap">
-            <div class="col-12 col-lg-6 up">
-                <a href="{{url($subPage->slug)}}"><img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"></a>
+            <div class="col-12 col-lg-6 up p-0">
+                <a href="{{url($subPage->slug)}}">
+                    {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                </a>
             </div>
             <div class="col-12 col-lg-6 charPicto p-5 down">
                 <div class="row justify-content-md-around text-left p-5 p-lg-0">
@@ -85,8 +94,11 @@ $card = 1;
                     <a class="btn btn-outline-dark mt-3" href="{{url($subPage->slug)}}">{{ __('common.find_out_more') }}</a>
                 </div>
             </div>
-            <div class="col-12 col-lg-6 up">
-                <a href="{{url($subPage->slug)}}"><img src="{{ Storage::url($subPage->home_thumbnail) }}" class="img-fluid"></a>
+            <div class="col-12 col-lg-6 up p-0">
+                <a href="{{url($subPage->slug)}}">
+                    {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                </a>
             </div>
         </div>
         @endif
