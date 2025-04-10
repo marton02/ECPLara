@@ -45,19 +45,22 @@ $(document).ready(function() {
     });
 
     $("figure.image").each(function() {
-        if($(this).hasClass("image-style-align-center")){
+        // Remove style attribute from the figure element
+        var style = $(this).attr("style");
+        $(this).removeAttr("style");
+
+        // Apply the same style to the child img element
+        $(this).find("img").attr("style", style);
+
+        if ($(this).hasClass("image-style-align-center")) {
             $(this).addClass("text-center");
             $(this).removeClass("image-style-align-center");
-        }else{
-            if($(this).hasClass("image-style-align-left")){
-                $(this).addClass("text-start");
-                $(this).removeClass("image-style-align-left");
-            }else{
-                if($(this).hasClass("image-style-align-right")){
-                    $(this).addClass("text-end");
-                    $(this).removeClass("image-style-align-right");
-                }
-            }
+        } else if ($(this).hasClass("image-style-align-left")) {
+            $(this).addClass("text-start");
+            $(this).removeClass("image-style-align-left");
+        } else if ($(this).hasClass("image-style-align-right")) {
+            $(this).addClass("text-end");
+            $(this).removeClass("image-style-align-right");
         }
     });
 })
