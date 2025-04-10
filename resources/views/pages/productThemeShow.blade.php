@@ -277,7 +277,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="domestic_guarantee" class="form-label">Háztartási garancia</label>
-                        <select id="domestic_guarantee" name="domestic_guarantee" class="form-select select2">
+                        <select id="domestic_guarantee" name="domestic_guarantee" class="form-select select2-clear">
                             <option value="" class="d-none"></option>
                             <option value="y20" {{old('domestic_guarantee') == "y20" || ($pageData->domestic_guarantee ?? "") == "y20" ? "selected" : ""}}>20 év</option>
                             <option value="y25" {{old('domestic_guarantee') == "y25" || ($pageData->domestic_guarantee ?? "") == "y25" ? "selected" : ""}}>25 év</option>
@@ -287,7 +287,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="commercial_guarantee" class="form-label">Kereskedelmi garancia</label>
-                        <select id="commercial_guarantee" name="commercial_guarantee" class="form-select select2">
+                        <select id="commercial_guarantee" name="commercial_guarantee" class="form-select select2-clear">
                             <option value="" class="d-none"></option>
                             <option value="y10" {{old('commercial_guarantee') == "y10" || ($pageData->commercial_guarantee ?? "") == "y10" ? "selected" : ""}}>10 év</option>
                         </select>
