@@ -25,7 +25,7 @@ $card = 1;
             <div class="col-12 col-lg-6 up p-0">
                 <a href="{{url($subPage->slug)}}">
                     {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
-                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}');" class="welcomeThumbnail"></div>
                 </a>
             </div>
             <div class="col-12 col-lg-6 charPicto p-5 down">
@@ -52,7 +52,7 @@ $card = 1;
             <div class="col-12 col-lg-6 up p-0">
                 <a href="{{url($subPage->slug)}}">
                     {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
-                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}');" class="welcomeThumbnail"></div>
                 </a>
             </div>
         </div>
@@ -70,7 +70,7 @@ $card = 1;
             <div class="col-12 col-lg-6 up p-0">
                 <a href="{{url($subPage->slug)}}">
                     {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
-                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}');" class="welcomeThumbnail"></div>
                 </a>
             </div>
             <div class="col-12 col-lg-6 charPicto p-5 down">
@@ -97,7 +97,7 @@ $card = 1;
             <div class="col-12 col-lg-6 up p-0">
                 <a href="{{url($subPage->slug)}}">
                     {{-- <img src="{{ Storage::url($subPage->home_thumbnail) }}" alt="{{$subPage->name}}" class="img-fluid"> --}}
-                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}'); background-size: cover; background-position: center; height: 100%; width: 100%;"></div>
+                    <div style="background-image: url('{{ Storage::url($subPage->home_thumbnail) }}');" class="welcomeThumbnail"></div>
                 </a>
             </div>
         </div>
