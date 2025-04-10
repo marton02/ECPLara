@@ -82,7 +82,7 @@
                             @if (empty($page->home_thumbnail))
                                 <i>Még nem töltött fel képet...</i>
                             @else
-                                <a target="_blank" href="{{ Storage::url($page->home_thumbnail) }}">{{explode('/',$page->home_thumbnail)[3]}}</a>
+                                <a target="_blank" href="{{ Storage::url($page->home_thumbnail) }}">{{explode('/',$page->home_thumbnail)[3] ?? "A feltöltött kép hibás! Ismételje meg a feltöltést!"}}</a>
                             @endif
                         </p>
                     </div>
