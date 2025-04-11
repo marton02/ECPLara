@@ -10,4 +10,5 @@ return [
     'gdpr' => 'Adatkezelési tájékoztató',
     'cookies' => 'Böngésző sütik (cookie-k)',
 
+    'cybrcms' => 'Ez az oldal a CybrCrime által készített CybrCMS rendszert használja.',
 ];
