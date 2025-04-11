@@ -63,6 +63,15 @@ class PublicSiteController extends Controller
             $productCategories[$key]->name = $this->getLocale() == "hun" ? $category->name_hun : $category->name_eng;
             $productCategories[$key]->subtitle = $this->getLocale() == "hun" ? $category->subtitle_hun : $category->subtitle_eng;
             $productCategories[$key]->desc = $this->getLocale() == "hun" ? $category->desc_hun : $category->desc_eng;
+            foreach($category->products as $product) {
+                $product->name = $this->getLocale() == "hun" ? $product->name_hun : $product->name_eng;
+                if ($this->getLocale() == "hun") {
+                    $product->visible = $product->visible_hun;
+                } else {
+                    $product->visible = $product->visible_eng;
+                }
+            }
+            $productCategories[$key]->products = $category->products->where("visible", true);
         }
 
         $accessories = [];

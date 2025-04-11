@@ -23,8 +23,11 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name"=>[
-                "required"
+            "name_hun"=>[
+                "nullable"
+            ],
+            "name_eng"=>[
+                "nullable"
             ],
             "thumbnail"=>[
                 "required",
