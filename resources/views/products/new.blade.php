@@ -22,20 +22,26 @@
                 Új termék adatai
             </h6>
             <div class="buttons">
+                <a href="{{route('termekek.index')}}" class="btn">
+                    Mégsem
+                </a>
                 <button type="submit" class="btn primary-btn-outline">
                     Mentés
                 </button>
-                <a href="{{route('termekek.index')}}" class="btn secondary-btn">
-                    Mégsem
-                </a>
             </div>
         </div>
         <div class="card-content">
             <div class="row">
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="name" class="form-label required">Termék neve</label>
-                        <input class="form-control" type="text" id="name" name="name" required value="{{ old('name') }}">
+                        <label for="name_hun" class="form-label required">Termék magyar neve</label>
+                        <input class="form-control" type="text" id="name_hun" name="name_hun" required value="{{ old('name_hun') }}">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="name_eng" class="form-label required">Termék angol neve</label>
+                        <input class="form-control" type="text" id="name_eng" name="name_eng" required value="{{ old('name_eng') }}">
                     </div>
                 </div>
                 <div class="col-12 col-md-6">

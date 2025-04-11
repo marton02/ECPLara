@@ -22,9 +22,14 @@
             <h6>
                 Oldal adatai
             </h6>
-            <button type="submit" class="btn primary-btn-outline">
-                Mentés
-            </button>
+            <div class="buttons">
+                <a href="{{route('oldalak.index')}}" class="btn">
+                    Mégsem
+                </a>
+                <button type="submit" class="btn primary-btn-outline">
+                    Mentés
+                </button>
+            </div>
         </div>
         <div class="card-content">
             <div class="row">

@@ -19,23 +19,41 @@
     <div class="card-style-3 mb-30">
         <div class="title mb-20 d-flex justify-content-between align-items-center">
             <h6>
-                {{$product->name}} adatai
+                @php
+                    $nameArray = [];
+                    $nameArray[] = $product->name_hun;
+                    $nameArray[] = $product->name_eng;
+
+                    if(count($nameArray) > 1){
+                        $name = implode(' / ', $nameArray);
+                    } else {
+                        $name = $nameArray[0];
+                    }
+                    
+                @endphp
+                {{$name}} adatai
             </h6>
             <div class="buttons">
+                <a href="{{route('termekek.index')}}" class="btn">
+                    Mégsem
+                </a>
                 <button type="submit" class="btn primary-btn-outline">
                     Mentés
                 </button>
-                <a href="{{route('termekek.index')}}" class="btn secondary-btn">
-                    Mégsem
-                </a>
             </div>
         </div>
         <div class="card-content">
             <div class="row">
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="name" class="form-label required">Termék neve</label>
-                        <input class="form-control" type="text" id="name" name="name" required value="{{ old('name') ?? $product->name }}">
+                        <label for="name_hun" class="form-label">Termék magyar neve</label>
+                        <input class="form-control" type="text" id="name_hun" name="name_hun" value="{{ old('name_hun') ?? $product->name_hun }}">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <label for="name_eng" class="form-label">Termék angol neve</label>
+                        <input class="form-control" type="text" id="name_eng" name="name_eng" value="{{ old('name_eng') ?? $product->name_eng }}">
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
