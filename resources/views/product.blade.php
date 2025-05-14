@@ -112,43 +112,43 @@
 		</section><!--Characteristics END-->
 		<section class="divider" id="{{__('navigation.sizes_and_colours_slug')}}"><!--Sizes and Types-->
 			@foreach ($content->categories as $category)
-			<div class="row pt-5 Head">
-				<h2 class="mb-0">{{$category->name}}</h2>
-				<div class="sectionDesc mb-5" style="min-width:100%">
-					{!! $category->subtitle !!}
-				</div>
-			</div>
-			<div class="row">
-				<span class="col-12 col-lg-6 text-left">
-					{!! $category->desc !!}
-				</span>
-				<span class="col-12 col-lg-6">
-				<img src="{{Storage::url($category->image)}}" class="img-fluid" alt="{{$category->name}}">
-				</span>
-			</div>
-			<div class="row mt-5">
-				@foreach ($category->products as $product)
-
-				<div class=" col-12 imgCont mb-3">
-					<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
+				<div class="row pt-5 Head">
+					<h2 class="mb-0">{{$category->name}}</h2>
+					<div class="sectionDesc mb-5" style="min-width:100%">
+						{!! $category->subtitle !!}
 					</div>
-					<p class="thumbDesc">
-						@if ($product->on_sale == 1)
-							<span class="text-danger">{{ __('product.sale') }}</span> -
-						@endif
-						{{$product->name}}<br>
-						@if ($product->discontinued == 1)
-							<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
-						@endif
-						@if (App::getLocale()=="hu")
-							<i><span class="text-success">{{$product->stock}}</span></i><br>
-							<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
-							<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
-						@else
-					</p>
 				</div>
-				@endforeach
-			</div>
+				<div class="row">
+					<span class="col-12 col-lg-6 text-left">
+						{!! $category->desc !!}
+					</span>
+					<span class="col-12 col-lg-6">
+					<img src="{{Storage::url($category->image)}}" class="img-fluid" alt="{{$category->name}}">
+					</span>
+				</div>
+				<div class="row mt-5">
+					@foreach ($category->products as $product)
+
+						<div class=" col-12 imgCont mb-3">
+							<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
+							</div>
+							<p class="thumbDesc">
+								@if ($product->on_sale == 1)
+									<span class="text-danger">{{ __('product.sale') }}</span> -
+								@endif
+								{{$product->name}}<br>
+								@if ($product->discontinued == 1)
+									<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
+								@endif
+								@if (App::getLocale()=="hu")
+									<i><span class="text-success">{{$product->stock}}</span></i><br>
+									<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
+									<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
+								@endif
+							</p>
+						</div>
+					@endforeach
+				</div>
 			@endforeach
 		</section>
 		<!--Sizes and Types END-->
