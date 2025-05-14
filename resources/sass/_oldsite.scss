@@ -446,10 +446,12 @@
             margin-right: 0;
         }
 
-        #introduction p {
-            margin-top: 3.5% !important;
-            margin-bottom: 3.5% !important;
-            text-align: justify;
+        #introduction .container {
+            padding-top: 3.5% !important;
+            padding-bottom: 3.5% !important;
+            p{
+                text-align: justify;
+            }
         }
     }
 
