@@ -9,6 +9,8 @@ return [
     'contact'=>"Contact",
     'sale'=>'Sale',
     'last_pieces'=>"Last pieces",
+    'price'=>"Price",
+    "package_price"=>"Package price",
 
     'catalog'=>"Catalog",
     'installation_guide'=>"Installation guide",

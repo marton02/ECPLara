@@ -67,8 +67,12 @@ class PublicSiteController extends Controller
                 $product->name = $this->getLocale() == "hun" ? $product->name_hun : $product->name_eng;
                 if ($this->getLocale() == "hun") {
                     $product->visible = $product->visible_hun;
+                    $product->sqm_price = $product->sqm_price_hun;
+                    $product->unit_price = $product->unit_price_hun;
                 } else {
                     $product->visible = $product->visible_eng;
+                    $product->sqm_price = $product->sqm_price_eng;
+                    $product->unit_price = $product->unit_price_eng;
                 }
             }
             $productCategories[$key]->products = $category->products->where("visible", true);

@@ -140,11 +140,24 @@
 								@if ($product->discontinued == 1)
 									<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
 								@endif
-								@if (App::getLocale()=="hu")
-									<i><span class="text-success">{{$product->stock}}</span></i><br>
-									<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
-									<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
-								@endif
+								<i><span class="text-success">{{$product->stock}}</span></i><br>
+								<i><span class="text-muted fs-small">
+									{{ __('product.price') }}: {{$product->sqm_price}}
+									@if (App::getLocale() == "hu")
+										,-
+									@else
+										&#163;
+									@endif
+									/m<sup>2</sup>
+								</span></i><br>
+								<i><span class="text-muted fs-small">
+									{{ __('product.package_price') }}: {{$product->unit_price}}
+									@if (App::getLocale() == "hu")
+										,-
+									@else
+										&#163;
+									@endif
+								</span></i>
 							</p>
 						</div>
 					@endforeach
