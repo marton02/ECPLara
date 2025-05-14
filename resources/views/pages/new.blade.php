@@ -59,7 +59,7 @@
                             <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ old('name') }}" required>
                         </div>
                         <p class="text-sm mb-25">
-                            Az új oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie!
+                            Az új oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie! Csak az angol ABC betűit és kötőjelet (-) tartalmazhat.
                         </p>
                     </div>
                 </div>

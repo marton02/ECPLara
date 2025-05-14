@@ -131,6 +131,22 @@ class PageController extends Controller
         //
     }
 
+    private function slugValidator(string $slug, string $language, Page $page){
+
+        if( !preg_match("/^[a-z-]+$/",$slug)){
+            return ["status" => "error", "msg" =>"A megadott cím helytelen karaktereket tartalmaz."];
+        }
+
+        $slugInLanguage = Page::where("slug",$slug)->where("language",$language)->whereNot("id",$page->id)->first();
+    
+        if (!empty($slugInLanguage)) {
+            return ["status" => "error", "msg" =>"A megadott slug és nyelv páros már létezik!"];
+        }
+
+        return ["status" => "ok", "msg" =>"ok"];
+
+    }
+
     /**
      * Update the specified resource in storage.
      */
@@ -138,11 +154,13 @@ class PageController extends Controller
     {
 
         if (!empty($request->slug)) {
-            $slugInLanguage = Page::where("slug",$request->slug)->where("language",$request->language)->whereNot("id",$page->id)->first();
+
+            $validationResult = $this->slugValidator($request->slug, $request->language, $page);
     
-            if (!empty($slugInLanguage)) {
-                notify()->error("A megadott slug és nyelv páros már létezik!","Létező oldal!");
-                return redirect(back())
+            if ($validationResult["status"] != "ok") {
+                notify()->error($validationResult["msg"],"Hibás slug!");
+                return redirect()
+                            ->back()
                             ->withInput();
             }
             
