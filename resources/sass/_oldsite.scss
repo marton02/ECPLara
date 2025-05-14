@@ -466,8 +466,13 @@
             margin-top: -40px;
         }
 
-        #introduction p {
-            margin: 7.5% !important;
+        #introduction .container {
+            padding-top: 3.5% !important;
+            padding-bottom: 3.5% !important;
+
+            p {
+                text-align: justify;
+            }
         }
     }
 

@@ -21,10 +21,12 @@
 			</div>
 		</div> <!--Introduction END-->
 		@if (!empty($content->yturl))
-			<div class="row justify-content-center mx-0 px-0">
-				<div class="col-12 mx-0 px-0">
-					<div class="embed-responsive embed-responsive-16by9 mx-auto">
-						<iframe width="560" height="700" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore" style="width: 100% !important;"></iframe>
+			<div class="container">
+				<div class="row justify-content-center mx-0 px-0">
+					<div class="col-12 mx-0 px-0">
+						<div class="embed-responsive embed-responsive-16by9 mx-auto">
+							<iframe width="560" height="700" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore" style="width: 100% !important;"></iframe>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -131,20 +133,18 @@
 					<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
 					</div>
 					<p class="thumbDesc">
+						@if ($product->on_sale == 1)
+							<span class="text-danger">{{ __('product.sale') }}</span> -
+						@endif
+						{{$product->name}}<br>
+						@if ($product->discontinued == 1)
+							<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
+						@endif
 						@if (App::getLocale()=="hu")
-							@if ($product->on_sale == 1)
-								<span class="text-danger">AKCIÓ</span> -
-							@endif
-							{{$product->name}}<br>
-							@if ($product->discontinued == 1)
-								<span class="text-danger">KIFUTÓ TERMÉK!</span><br>
-							@endif
 							<i><span class="text-success">{{$product->stock}}</span></i><br>
 							<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
 							<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
 						@else
-							{{$product->name}}
-						@endif
 					</p>
 				</div>
 				@endforeach

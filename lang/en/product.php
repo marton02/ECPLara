@@ -7,6 +7,8 @@ return [
     'calculator'=>"Calculator",
     'webshop'=>"Does anything appeal to you?",
     'contact'=>"Contact",
+    'sale'=>'Sale',
+    'last_pieces'=>"Last pieces",
 
     'catalog'=>"Catalog",
     'installation_guide'=>"Installation guide",
