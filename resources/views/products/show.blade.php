@@ -127,7 +127,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="unitPriceHun" class="form-label " id="label-unitPriceHun">Csomagár (Ft)</label>
-                        <input class="form-control" type="number" id="unitPriceHun" name="unit_price_hun" value="{{ old('unit_price_hun') ?? $product->unit_price_hun }}" placeholder="Nem került ár beállításra">
+                        <input class="form-control" type="number" id="unitPriceHun" name="unit_price_hun" value="{{ old('unit_price_hun') ?? $product->unit_price_hun }}" placeholder="Nem került ár beállításra" step="0.01">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -136,7 +136,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="sqmPriceHun" class="form-label" id="label-sqmPriceHun">Négyzetméterenkénti ár (Ft)</label>
-                        <input class="form-control" type="number" id="sqmPriceHun" name="sqm_price_hun" value="{{ old('sqm_price_hun') ?? $product->sqm_price_hun }}" placeholder="Nem került ár beállításra">
+                        <input class="form-control" type="number" id="sqmPriceHun" name="sqm_price_hun" value="{{ old('sqm_price_hun') ?? $product->sqm_price_hun }}" placeholder="Nem került ár beállításra" step="0.01">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -145,7 +145,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="unitPriceEng" class="form-label" id="label-unitPriceEng">Csomagár (&#163;)</label>
-                        <input class="form-control" type="number" id="unitPriceEng" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra" step="0.1">
+                        <input class="form-control" type="number" id="unitPriceEng" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra" step="0.01">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>
@@ -154,7 +154,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="sqmPriceEng" class="form-label" id="label-sqmPriceEng">Négyzetméterenkénti ár (&#163;)</label>
-                        <input class="form-control" type="number" id="sqmPriceEng" name="sqm_price_eng" value="{{ old('sqm_price_eng') ?? $product->sqm_price_eng }}" placeholder="Nem került ár beállításra">
+                        <input class="form-control" type="number" id="sqmPriceEng" name="sqm_price_eng" value="{{ old('sqm_price_eng') ?? $product->sqm_price_eng }}" placeholder="Nem került ár beállításra" step="0.01">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>

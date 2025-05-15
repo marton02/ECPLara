@@ -106,7 +106,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="unitPriceHun" class="form-label " id="label-unitPriceHun">Csomagár (Ft)</label>
-                        <input class="form-control" type="number" id="unitPrice" name="unit_price_hun" required value="{{ old('unit_price_hun') }}">
+                        <input class="form-control" type="number" id="unitPrice" name="unit_price_hun" required value="{{ old('unit_price_hun') }}" step="0.01">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -115,7 +115,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="sqmPriceHun" class="form-label" id="label-sqmPriceHun">Négyzetméterenkénti ár (Ft)</label>
-                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_hun" required value="{{ old('sqm_price_hun') }}">
+                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_hun" required value="{{ old('sqm_price_hun') }}" step="0.01">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -124,7 +124,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="unitPriceEng" class="form-label" id="label-unitPriceEng">Csomagár (&#163;)</label>
-                        <input class="form-control" type="number" id="unitPrice" name="unit_price_eng" required value="{{ old('unit_price_eng') }}">
+                        <input class="form-control" type="number" id="unitPrice" name="unit_price_eng" required value="{{ old('unit_price_eng') }}" step="0.01">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>
@@ -133,7 +133,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="sqmPriceEng" class="form-label" id="label-sqmPriceEng">Négyzetméterenkénti ár (&#163;)</label>
-                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_eng" required value="{{ old('sqm_price_eng') }}">
+                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_eng" required value="{{ old('sqm_price_eng') }}" step="0.01">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>
