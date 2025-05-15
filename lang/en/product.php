@@ -10,7 +10,7 @@ return [
     'sale'=>'Sale',
     'last_pieces'=>"Last pieces",
     'price'=>"Price",
-    "package_price"=>"Package price",
+    "package_price"=>"Pack price",
 
     'catalog'=>"Catalog",
     'installation_guide'=>"Installation guide",
