@@ -46,13 +46,13 @@
             <div class="row">
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="name_hun" class="form-label">Termék magyar neve</label>
+                        <label for="name_hun" class="form-label" id="label-name_hun">Termék magyar neve</label>
                         <input class="form-control" type="text" id="name_hun" name="name_hun" value="{{ old('name_hun') ?? $product->name_hun }}">
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="name_eng" class="form-label">Termék angol neve</label>
+                        <label for="name_eng" class="form-label" id="label-name_eng">Termék angol neve</label>
                         <input class="form-control" type="text" id="name_eng" name="name_eng" value="{{ old('name_eng') ?? $product->name_eng }}">
                     </div>
                 </div>
@@ -126,8 +126,8 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="unitPrice" class="form-label required">Csomagár (Ft)</label>
-                        <input class="form-control" type="number" id="unitPrice" name="unit_price_hun" required value="{{ old('unit_price_hun') ?? $product->unit_price_hun }}" placeholder="Nem került ár beállításra">
+                        <label for="unitPriceHun" class="form-label " id="label-unitPriceHun">Csomagár (Ft)</label>
+                        <input class="form-control" type="number" id="unitPriceHun" name="unit_price_hun" value="{{ old('unit_price_hun') ?? $product->unit_price_hun }}" placeholder="Nem került ár beállításra">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -135,8 +135,8 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="sqmPrice" class="form-label">Négyzetméterenkénti ár (Ft)</label>
-                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_hun" value="{{ old('sqm_price_hun') ?? $product->sqm_price_hun }}" placeholder="Nem került ár beállításra">
+                        <label for="sqmPriceHun" class="form-label" id="label-sqmPriceHun">Négyzetméterenkénti ár (Ft)</label>
+                        <input class="form-control" type="number" id="sqmPriceHun" name="sqm_price_hun" value="{{ old('sqm_price_hun') ?? $product->sqm_price_hun }}" placeholder="Nem került ár beállításra">
                         <p class="text-sm mb-25">
                             Magyar oldalon jelenik meg. 
                         </p>
@@ -144,8 +144,8 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="unitPrice" class="form-label">Csomagár (&#163;)</label>
-                        <input class="form-control" type="number" id="unitPrice" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra">
+                        <label for="unitPriceEng" class="form-label" id="label-unitPriceEng">Csomagár (&#163;)</label>
+                        <input class="form-control" type="number" id="unitPriceEng" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>
@@ -153,8 +153,8 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
-                        <label for="sqmPrice" class="form-label">Négyzetméterenkénti ár (&#163;)</label>
-                        <input class="form-control" type="number" id="sqmPrice" name="sqm_price_eng" value="{{ old('sqm_price_eng') ?? $product->sqm_price_eng }}" placeholder="Nem került ár beállításra">
+                        <label for="sqmPriceEng" class="form-label" id="label-sqmPriceEng">Négyzetméterenkénti ár (&#163;)</label>
+                        <input class="form-control" type="number" id="sqmPriceEng" name="sqm_price_eng" value="{{ old('sqm_price_eng') ?? $product->sqm_price_eng }}" placeholder="Nem került ár beállításra">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>
@@ -178,4 +178,73 @@
     @method('put')
 </form>
 
+@endsection
+
+@section('scripts')
+    <script>
+        function setHunFieldsRequired(){
+            $("#label-name_hun").addClass("required")
+            $("#name_hun").attr("required","required")
+            $("#label-sqmPriceHun").addClass("required")
+            $("#sqmPriceHun").attr("required","required")
+            $("#label-unitPriceHun").addClass("required")
+            $("#unitPriceHun").attr("required","required")
+        }
+
+        function unsetHunFieldsRequired(){
+            $("#label-name_hun").removeClass("required")
+            $("#name_hun").attr("required",null)
+            $("#label-sqmPriceHun").removeClass("required")
+            $("#sqmPriceHun").attr("required",null)
+            $("#label-unitPriceHun").removeClass("required")
+            $("#sqmPriceHun").attr("required",null)
+        }
+
+        function setEngFieldsRequired(){
+            $("#label-name_eng").addClass("required")
+            $("#name_eng").attr("required","required")
+            $("#label-sqmPriceEng").addClass("required")
+            $("#sqmPriceEng").attr("required","required")
+            $("#label-unitPriceEng").addClass("required")
+            $("#unitPriceEng").attr("required","required")
+        }
+
+        function unsetEngFieldsRequired(){
+            $("#label-name_eng").removeClass("required")
+            $("#name_eng").attr("required",null)
+            $("#label-sqmPriceEng").removeClass("required")
+            $("#sqmPriceEng").attr("required",null)
+            $("#label-unitPriceEng").removeClass("required")
+            $("#unitPriceEng").attr("required",null)
+        }
+
+        document.addEventListener("DOMContentLoaded",()=>{
+            if($("#visibleEng").is(":checked")){
+                setEngFieldsRequired();
+            }else{
+                unsetEngFieldsRequired();
+            }
+
+            if($("#visibleHun").is(":checked")){
+                setHunFieldsRequired();
+            }else{
+                unsetHunFieldsRequired();
+            }
+            
+            $("#visibleEng").change(function() {
+                if(this.checked){
+                    setEngFieldsRequired();
+                }else{
+                    unsetEngFieldsRequired();
+                }
+            })
+            $("#visibleHun").change(function() {
+                if(this.checked){
+                    setHunFieldsRequired();
+                }else{
+                    unsetHunFieldsRequired();
+                }
+            })
+        })
+    </script>
 @endsection
