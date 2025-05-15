@@ -140,7 +140,9 @@
 								@if ($product->discontinued == 1)
 									<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
 								@endif
-								<i><span class="text-success">{{$product->stock}}</span></i><br>
+								<i><span class="text-success">
+									{{__($product->stock)}}
+								</span></i><br>
 								<i><span class="text-muted fs-small">
 									{{ __('product.price') }}: {{$product->sqm_price}}
 									@if (App::getLocale() == "hu")
