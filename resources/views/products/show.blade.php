@@ -145,7 +145,7 @@
                 <div class="col-12 col-md-6">
                     <div class="mb-3">
                         <label for="unitPriceEng" class="form-label" id="label-unitPriceEng">Csomagár (&#163;)</label>
-                        <input class="form-control" type="number" id="unitPriceEng" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra">
+                        <input class="form-control" type="number" id="unitPriceEng" name="unit_price_eng" value="{{ old('unit_price_eng') ?? $product->unit_price_eng }}" placeholder="Nem került ár beállításra" step="0.1">
                         <p class="text-sm mb-25">
                             Angol oldalon jelenik meg. 
                         </p>

@@ -144,20 +144,24 @@
 									{{__($product->stock)}}
 								</span></i><br>
 								<i><span class="text-muted fs-small">
-									{{ __('product.price') }}: {{$product->sqm_price}}
-									@if (App::getLocale() == "hu")
-										,-
-									@else
+									{{ __('product.price') }}:
+									@if (App::getLocale() == "en")
 										&#163;
+									@endif
+									{{$product->sqm_price}}
+									@if (App::getLocale() == "hu")
+										Ft
 									@endif
 									/m<sup>2</sup>
 								</span></i><br>
 								<i><span class="text-muted fs-small">
-									{{ __('product.package_price') }}: {{$product->unit_price}}
-									@if (App::getLocale() == "hu")
-										,-
-									@else
+									{{ __('product.package_price') }}:
+									@if (App::getLocale() == "en")
 										&#163;
+									@endif
+									{{$product->unit_price}}
+									@if (App::getLocale() == "hu")
+										Ft
 									@endif
 								</span></i>
 							</p>
