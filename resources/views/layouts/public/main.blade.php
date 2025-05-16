@@ -42,7 +42,7 @@
 
     <!-- Laravel Notify -->
     @notifyCss
-    
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script async src="https://www.google.com/recaptcha/api.js"></script>
@@ -73,6 +73,10 @@
 @yield("scripts")
 
 
+
+    <!-- Laravel Notify -->
+    @include('notify::components.notify')
+    @notifyJs
 
 @foreach ($alerts as $alert)
 <script>
