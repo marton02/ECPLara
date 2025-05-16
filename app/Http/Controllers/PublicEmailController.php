@@ -64,13 +64,19 @@ class PublicEmailController extends Controller
 
         $users = User::where('is_notifiable',true)->get();
 
-        foreach ($users as $key => $user) {
-            $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+        try{
+            foreach ($users as $key => $user) {
+                $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+            }
+        } catch(\Throwable $e) {
+
+            notify()->error("Hiba történt az üzenet küldésekor! / An error occurred while sending the message!");
+            return redirect()->back();
         }
 
-        notify()->success("Email sikeresen elküldve!");
+        notify()->success("Email sikeresen elküldve! / Email sent successfully!");
 
-        return redirect(back());
+        return redirect()->back();
 
     }
 }
