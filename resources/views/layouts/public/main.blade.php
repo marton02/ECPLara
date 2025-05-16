@@ -44,6 +44,9 @@
     <script async src="https://www.google.com/recaptcha/api.js"></script>
     @vite('resources/sass/app.scss')
     <title>{{ config('app.name', 'Laravel') }}</title>
+    
+    <!-- Laravel Notify -->
+    @notifyCss
 </head>
 <body id="publicSite" >
     @include('layouts.public.nav')
