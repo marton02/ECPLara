@@ -7,6 +7,8 @@ use App\Notifications\NewMessage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\IpUtils;
+use \Log;
+use Illuminate\Support\Facades\App;
 
 class PublicEmailController extends Controller
 {
@@ -66,15 +68,16 @@ class PublicEmailController extends Controller
 
         try{
             foreach ($users as $key => $user) {
-                $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+                $user->notify(new NewMessage((object)$sender,$request->subject,$request->message,App::getLocale()));
             }
         } catch(\Throwable $e) {
 
-            notify()->error("Hiba történt az üzenet küldésekor! / An error occurred while sending the message!");
+            Log::error($e->getMessage());
+            notify()->error(__("An error occurred while sending the message!"));
             return redirect()->back();
         }
 
-        notify()->success("Email sikeresen elküldve! / Email sent successfully!");
+        notify()->success(__("Email sent successfully"));
 
         return redirect()->back();
 

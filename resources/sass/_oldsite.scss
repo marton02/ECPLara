@@ -90,6 +90,10 @@
         grid-row-gap: 10px;
     }
 
+    .navbar{
+        z-index: 9 !important;
+    }
+
 
     /*Nav custom breakpoint*/
     @media (min-width: 1225px) {
@@ -672,4 +676,8 @@
         padding-left: 4px;
       }
 
+
+    .notify{
+        z-index: 999 !important;
+    }
 }
