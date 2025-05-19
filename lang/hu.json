@@ -5,5 +5,7 @@
     "Nem elérhető": "Nem elérhető",
 
     "Email sent successfully": "Email sikeresen kiküldve!",
-    "An error occurred while sending the message": "Hiba történt az üzenet küldésekor"
+    "An error occurred while sending the message": "Hiba történt az üzenet küldésekor",
+
+    "Regards,": "Üdvözlettel,"
 }
