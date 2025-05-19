@@ -44,7 +44,7 @@ class NewMessage extends Notification
             return (new MailMessage)
                 ->replyTo($this->sender->email,$this->sender->name)
                 ->subject("[".env("APP_NAME")."] - ".$this->subject)
-                ->line("Az EasyCoverPro weboldaltól új üzenet érkezett, mely részleteit alább láthatja:")
+                ->line("Az EasyCoverPro weboldalról új üzenet érkezett, mely részleteit alább láthatja:")
                 ->line("Feladó neve: ".$this->sender->name)
                 ->line("Feladó email címe: ".$this->sender->email)
                 ->line("Feladó telefonszáma: ".$this->sender->phone)
