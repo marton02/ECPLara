@@ -22,12 +22,12 @@
                 Kiegészítő adatainak szerkesztése
             </h6>
             <div class="buttons">
+                <a href="{{route('kiegeszitok.index')}}" class="btn">
+                    Mégsem
+                </a>
                 <button type="submit" class="btn primary-btn-outline">
                     Mentés
                 </button>
-                <a href="{{route('kiegeszitok.index')}}" class="btn secondary-btn">
-                    Mégsem
-                </a>
             </div>
         </div>
         <div class="card-content">

@@ -7,6 +7,8 @@ use App\Notifications\NewMessage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\IpUtils;
+use \Log;
+use Illuminate\Support\Facades\App;
 
 class PublicEmailController extends Controller
 {
@@ -64,13 +66,20 @@ class PublicEmailController extends Controller
 
         $users = User::where('is_notifiable',true)->get();
 
-        foreach ($users as $key => $user) {
-            $user->notify(new NewMessage((object)$sender,$request->subject,$request->message));
+        try{
+            foreach ($users as $key => $user) {
+                $user->notify(new NewMessage((object)$sender,$request->subject,$request->message,App::getLocale()));
+            }
+        } catch(\Throwable $e) {
+
+            Log::error($e->getMessage());
+            notify()->error(__("An error occurred while sending the message!"));
+            return redirect()->back();
         }
 
-        notify()->success("Email sikeresen elküldve!");
+        notify()->success(__("Email sent successfully"));
 
-        return redirect(back());
+        return redirect()->back();
 
     }
 }

@@ -21,9 +21,14 @@
             <h6>
                 Új oldal adatai
             </h6>
-            <button type="submit" class="btn primary-btn-outline">
-                Mentés
-            </button>
+            <div class="buttons">
+                <a href="{{route('oldalak.index')}}" class="btn">
+                    Mégsem
+                </a>
+                <button type="submit" class="btn primary-btn-outline">
+                    Mentés
+                </button>
+            </div>
         </div>
         <div class="card-content">
             <div class="row">
@@ -54,7 +59,7 @@
                             <input type="text" class="form-control" id="slug" name="slug" aria-describedby="slug slug-addon" value="{{ old('name') }}" required>
                         </div>
                         <p class="text-sm mb-25">
-                            Az új oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie!
+                            Az új oldal ezen a címen lesz elérhető. Az adott nyelven belül mindenképpen egyedinek kell lennie! Csak az angol ABC betűit és kötőjelet (-) tartalmazhat.
                         </p>
                     </div>
                 </div>

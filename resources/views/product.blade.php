@@ -21,10 +21,12 @@
 			</div>
 		</div> <!--Introduction END-->
 		@if (!empty($content->yturl))
-			<div class="row justify-content-center mx-0 px-0">
-				<div class="col-12 mx-0 px-0">
-					<div class="embed-responsive embed-responsive-16by9 mx-auto">
-						<iframe width="560" height="700" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore" style="width: 100% !important;"></iframe>
+			<div class="container">
+				<div class="row justify-content-center mx-0 px-0">
+					<div class="col-12 mx-0 px-0">
+						<div class="embed-responsive embed-responsive-16by9 mx-auto">
+							<iframe width="560" height="700" src="https://www.youtube-nocookie.com/embed/{{$content->yturl}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen data-cookieconsent="ignore" style="width: 100% !important;"></iframe>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -110,45 +112,62 @@
 		</section><!--Characteristics END-->
 		<section class="divider" id="{{__('navigation.sizes_and_colours_slug')}}"><!--Sizes and Types-->
 			@foreach ($content->categories as $category)
-			<div class="row pt-5 Head">
-				<h2 class="mb-0">{{$category->name}}</h2>
-				<div class="sectionDesc mb-5" style="min-width:100%">
-					{!! $category->subtitle !!}
-				</div>
-			</div>
-			<div class="row">
-				<span class="col-12 col-lg-6 text-left">
-					{!! $category->desc !!}
-				</span>
-				<span class="col-12 col-lg-6">
-				<img src="{{Storage::url($category->image)}}" class="img-fluid" alt="{{$category->name}}">
-				</span>
-			</div>
-			<div class="row mt-5">
-				@foreach ($category->products as $product)
-
-				<div class=" col-12 imgCont mb-3">
-					<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
+				<div class="row pt-5 Head">
+					<h2 class="mb-0">{{$category->name}}</h2>
+					<div class="sectionDesc mb-5" style="min-width:100%">
+						{!! $category->subtitle !!}
 					</div>
-					<p class="thumbDesc">
-						@if (App::getLocale()=="hu")
-							@if ($product->on_sale == 1)
-								<span class="text-danger">AKCIÓ</span> -
-							@endif
-							{{$product->name}}<br>
-							@if ($product->discontinued == 1)
-								<span class="text-danger">KIFUTÓ TERMÉK!</span><br>
-							@endif
-							<i><span class="text-success">{{$product->stock}}</span></i><br>
-							<i><span class="text-muted fs-small">Ár: {{$product->sqm_price}},-/m<sup>2</sup></span></i><br>
-							<i><span class="text-muted fs-small">Csomag ár: {{$product->unit_price}},-</span></i>
-						@else
-							{{$product->name}}
-						@endif
-					</p>
 				</div>
-				@endforeach
-			</div>
+				<div class="row">
+					<span class="col-12 col-lg-6 text-left">
+						{!! $category->desc !!}
+					</span>
+					<span class="col-12 col-lg-6">
+					<img src="{{Storage::url($category->image)}}" class="img-fluid" alt="{{$category->name}}">
+					</span>
+				</div>
+				<div class="row mt-5">
+					@foreach ($category->products as $product)
+
+						<div class=" col-12 imgCont mb-3">
+							<div class="img" data-src="{{Storage::url($product->thumbnail)}}">
+							</div>
+							<p class="thumbDesc">
+								@if ($product->on_sale == 1)
+									<span class="text-danger">{{ __('product.sale') }}</span> -
+								@endif
+								{{$product->name}}<br>
+								@if ($product->discontinued == 1)
+									<span class="text-danger">{{ __('product.last_pieces') }}</span><br>
+								@endif
+								<i><span class="text-success">
+									{{__($product->stock)}}
+								</span></i><br>
+								<i><span class="text-muted fs-small">
+									{{ __('product.price') }}:
+									@if (App::getLocale() == "en")
+										&#163;
+									@endif
+									{{$product->sqm_price}}
+									@if (App::getLocale() == "hu")
+										Ft
+									@endif
+									/m<sup>2</sup>
+								</span></i><br>
+								<i><span class="text-muted fs-small">
+									{{ __('product.package_price') }}:
+									@if (App::getLocale() == "en")
+										&#163;
+									@endif
+									{{$product->unit_price}}
+									@if (App::getLocale() == "hu")
+										Ft
+									@endif
+								</span></i>
+							</p>
+						</div>
+					@endforeach
+				</div>
 			@endforeach
 		</section>
 		<!--Sizes and Types END-->

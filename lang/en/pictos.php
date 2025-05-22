@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'extra_thin' => "Extrathin",
+    'extra_thin' => "Extra thin",
     'high_resistance' => "High resistance",
     'fire_behavior' => "Fire behavior C-s2, d0",
     'easy_to_cut' => "Easy to cut",

@@ -39,6 +39,10 @@
     </script> -->
     <!-- <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
     <script id="CookieDeclaration" src="https://consent.cookiebot.com/7f0258e1-7f3c-4638-b15f-bdb7927f6265/cd.js" type="text/javascript" async></script> -->
+
+    <!-- Laravel Notify -->
+    @notifyCss
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script async src="https://www.google.com/recaptcha/api.js"></script>
@@ -69,6 +73,10 @@
 @yield("scripts")
 
 
+
+    <!-- Laravel Notify -->
+    @include('notify::components.notify')
+    @notifyJs
 
 @foreach ($alerts as $alert)
 <script>

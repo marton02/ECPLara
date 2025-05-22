@@ -23,8 +23,13 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name"=>[
-                "required"
+            "name_hun"=>[
+                "nullable",
+                "required_with:visible_hun",
+            ],
+            "name_eng"=>[
+                "nullable",
+                "required_with:visible_eng",
             ],
             "thumbnail"=>[
                 "required",
@@ -48,14 +53,45 @@ class StoreProductRequest extends FormRequest
                 "string",
                 "in:Készleten,A készlet erejéig,Nem elérhető,Rendelésre"
             ],
-            "unit_price"=>[
-                "required",
+            "unit_price_hun"=>[
+                "nullable",
+                "required_with:visible_hun",
                 "numeric"
             ],
-            "sqm_price"=>[
-                "required",
+            "sqm_price_hun"=>[
+                "nullable",
+                "required_with:visible_hun",
                 "numeric"
             ],
+            "unit_price_eng"=>[
+                "nullable",
+                "required_with:visible_eng",
+                "numeric"
+            ],
+            "sqm_price_eng"=>[
+                "nullable",
+                "required_with:visible_eng",
+                "numeric"
+            ],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'name_eng.required_with' => 'Az angol megnevezés megadása kötelező, amennyiben megjelenik az angol nyelvű oldalon.',
+            'name_hun.required_with' => 'A magyar megnevezés megadása kötelező, amennyiben megjelenik a magyar nyelvű oldalon.',
+
+            'unit_price_hun.required_with' => 'A csomagár forintban történő megadása kötelező, amennyiben megjelenik a magyar nyelvű oldalon.',
+            'sqm_price_hun.required_with' => 'A négyzetméterenkénti ár forintban történő megadása kötelező, amennyiben megjelenik a magyar nyelvű oldalon.',
+
+            'unit_price_eng.required_with' => 'A csomagár fontban (£) történő megadása kötelező, amennyiben megjelenik az angol nyelvű oldalon.',
+            'sqm_price_eng.required_with' => 'A négyzetméterenkénti ár fontban (£) történő megadása kötelező, amennyiben megjelenik az angol nyelvű oldalon.',
         ];
     }
 }

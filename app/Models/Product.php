@@ -11,15 +11,18 @@ class Product extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        "name",
+        "name_hun",
+        "name_eng",
         "thumbnail",
         "visible_hun",
         "visible_eng",
         "on_sale",
         "discontinued",
         "stock",
-        "unit_price",
-        "sqm_price",
+        "unit_price_hun",
+        "sqm_price_hun",
+        "unit_price_eng",
+        "sqm_price_eng",
         "category_id",
     ];
 

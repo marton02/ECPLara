@@ -61,7 +61,7 @@
                                         </div>
                                     </td>
                                     <td class="text-capitalize">
-                                        {{ $product->name }}
+                                        {{ $product->name_hun }} / {{ $product->name_eng }}
                                     </td>
                                     <td >
                                         @if ($product->visible_hun)

@@ -10,4 +10,6 @@ return [
     'gdpr' => 'GDPR',
     'cookies' => 'Cookies',
 
+    'cybrcms' => 'This site uses the CybrCMS system created by CybrCrime.',
+
 ];

@@ -90,6 +90,10 @@
         grid-row-gap: 10px;
     }
 
+    .navbar{
+        z-index: 11 !important;
+    }
+
 
     /*Nav custom breakpoint*/
     @media (min-width: 1225px) {
@@ -446,10 +450,13 @@
             margin-right: 0;
         }
 
-        #introduction p {
-            margin-top: 3.5% !important;
-            margin-bottom: 3.5% !important;
-            text-align: justify;
+        #introduction .container {
+            padding-top: 3.5% !important;
+            padding-bottom: 3.5% !important;
+
+            p {
+                text-align: justify;
+            }
         }
     }
 
@@ -463,13 +470,26 @@
             margin-top: -40px;
         }
 
-        #introduction p {
-            margin: 7.5% !important;
+        #introduction .container {
+            padding-top: 3.5% !important;
+            padding-bottom: 3.5% !important;
+
+            p {
+                text-align: justify;
+            }
         }
     }
 
     .SaTPic {
         max-height: 201px;
+    }
+
+    .welcomeThumbnail{
+        background-size: cover;
+        background-position: center; 
+        min-height: 500px; 
+        width: 100%;
+        height: 100%;
     }
 
     //END DEFAULT
@@ -656,4 +676,8 @@
         padding-left: 4px;
       }
 
+
+    .notify{
+        z-index: 999 !important;
+    }
 }

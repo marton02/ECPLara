@@ -7,6 +7,10 @@ return [
     'calculator'=>"Mennyit vegyek?",
     'webshop'=>"Elnyerte valamelyik a tetszését?",
     'contact'=>"Lépjent velünk kapcsolatba",
+    'sale'=>'Akció',
+    'last_pieces'=>"Kifutó termék",
+    'price'=>"Ár",
+    "package_price"=>"Csomagár",
 
     'catalog'=>"Katalógus",
     'installation_guide'=>"Telepítési útmutató",
