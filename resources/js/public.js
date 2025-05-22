@@ -53,13 +53,13 @@ $(document).ready(function() {
         $(this).find("img").attr("style", style);
 
         if ($(this).hasClass("image-style-align-center")) {
-            $(this).addClass("text-center");
+            $(this).children("img").addClass("mx-auto");
             $(this).removeClass("image-style-align-center");
         } else if ($(this).hasClass("image-style-align-left")) {
-            $(this).addClass("text-start");
+            $(this).children("img").addClass("me-auto");
             $(this).removeClass("image-style-align-left");
         } else if ($(this).hasClass("image-style-align-right")) {
-            $(this).addClass("text-end");
+            $(this).children("img").addClass("ms-auto");
             $(this).removeClass("image-style-align-right");
         }
     });
