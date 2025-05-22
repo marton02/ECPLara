@@ -2,5 +2,10 @@
     "Készleten": "In Stock",
     "A készlet erejéig": "While supplies last",
     "Rendelésre": "To order",
-    "Nem elérhető": "Not available"
+    "Nem elérhető": "Not available",
+
+    "Email sent successfully": "Email sent successfully!",
+    "An error occurred while sending the message": "An error occurred while sending the message",
+
+    "Regards,": "Regards,"
 }
