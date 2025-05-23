@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Page;
 use App\Models\ProductGroup;
 use App\Models\SiteSetting;
+use App\Models\Alert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cookie;
@@ -32,6 +33,7 @@ class PublicSiteController extends Controller
             }
             $content->$type = $pages;
         }
+
 
         return view('welcome', ["page"=>$data,"content"=>(object)$content]);
     }
