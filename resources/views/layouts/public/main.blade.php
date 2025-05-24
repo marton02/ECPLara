@@ -118,7 +118,7 @@
 <script>
     Swal.fire({
         icon: 'error',
-        title: '{{ __("Sikeres művelet!") }}',
+        title: '{{ __("Hiba történt!") }}',
         text: '{{ session('error') }}',
         toast: true,
         position: 'top-end',
