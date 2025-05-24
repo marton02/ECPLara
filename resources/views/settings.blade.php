@@ -220,6 +220,18 @@
                                 <textarea class="form-control ckeditor" id="engFooterLegal" name="engFooterLegal">{{ $footerLegalEng->value }}</textarea>
                             </div>
                         </div>
+                        <div class="col-12 col-md-6">
+                            <div class="mb-3">
+                                <label for="hunGoogleAnalytics" class="form-label">Google Analitika kód (magyar)</label>
+                                <input class="form-control" type="text" id="hunGoogleAnalytics" name="hunGoogleAnalytics" required value="{{ $googleAnalyticsHun?->value }}">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="mb-3">
+                                <label for="engGoogleAnalytics" class="form-label">Google Analitika kód (angol, ha eltér)</label>
+                                <input class="form-control" type="text" id="engGoogleAnalytics" name="engGoogleAnalytics" value="{{ $googleAnalyticsEng?->value }}">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

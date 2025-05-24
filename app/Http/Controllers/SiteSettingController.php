@@ -78,6 +78,13 @@ class SiteSettingController extends Controller
         $footerLegalEng = SiteSetting::where("language", "en")
             ->whereRelation("variable", "name", "FOOTER_LEGAL")
             ->first();
+
+        $googleAnalyticsHun = SiteSetting::where("language", "hu")
+            ->whereRelation("variable", "name", "GOOGLE_ANALYTICS_CODE")
+            ->first();
+        $googleAnalyticsEng = SiteSetting::where("language", "en")
+            ->whereRelation("variable", "name", "GOOGLE_ANALYTICS_CODE")
+            ->first();
                                 
         $data = [
             "menuLogoHun" => $menuLogoHun,
@@ -97,6 +104,8 @@ class SiteSettingController extends Controller
             "cookieEng" => $cookieEng,
             "footerLegalHun" => $footerLegalHun,
             "footerLegalEng" => $footerLegalEng,
+            "googleAnalyticsHun" => $googleAnalyticsHun,
+            "googleAnalyticsEng" => $googleAnalyticsEng,
         ];
 
         return view('settings', $data);
@@ -173,6 +182,13 @@ class SiteSettingController extends Controller
             ->first();
         $currentEngFooterLegal = SiteSetting::where("language", "en")
             ->whereRelation("variable", "name", "FOOTER_LEGAL")
+            ->first();
+
+        $currentHunGoogleAnalytics = SiteSetting::where("language", "hu")
+            ->whereRelation("variable", "name", "GOOGLE_ANALYTICS_CODE")
+            ->first();
+        $currentEngGoogleAnalytics = SiteSetting::where("language", "en")
+            ->whereRelation("variable", "name", "GOOGLE_ANALYTICS_CODE")
             ->first();
 
 
@@ -423,6 +439,33 @@ class SiteSettingController extends Controller
                 $currentEngFooterLegal->value = $request->engFooterLegal;
                 $currentEngFooterLegal->variable_id = SiteSettingVariable::where("name", "FOOTER_LEGAL")->first()->id;
                 $currentEngFooterLegal->save();
+            }
+
+            if(!empty($currentHunGoogleAnalytics)) {
+                $currentHunGoogleAnalytics->value = $request->hunGoogleAnalytics;
+                $currentHunGoogleAnalytics->save();
+            }else{
+                $currentHunGoogleAnalytics = new SiteSetting();
+                $currentHunGoogleAnalytics->language = "hu";
+                $currentHunGoogleAnalytics->value = $request->hunGoogleAnalytics;
+                $currentHunGoogleAnalytics->variable_id = SiteSettingVariable::where("name", "GOOGLE_ANALYTICS_CODE")->first()->id;
+                $currentHunGoogleAnalytics->save();
+            }
+
+            if(!empty($request->engGoogleAnalytics)) {
+                
+                if(!empty($currentEngGoogleAnalytics)) {
+                    $currentEngGoogleAnalytics->value = $request->engGoogleAnalytics;
+                    $currentEngGoogleAnalytics->save();
+                }else{
+                    $currentEngGoogleAnalytics = new SiteSetting();
+                    $currentEngGoogleAnalytics->language = "en";
+                    $currentEngGoogleAnalytics->value = $request->engGoogleAnalytics;
+                    $currentEngGoogleAnalytics->variable_id = SiteSettingVariable::where("name", "GOOGLE_ANALYTICS_CODE")->first()->id;
+                    $currentEngGoogleAnalytics->save();
+                }
+            }else{
+                $currentEngGoogleAnalytics?->delete();
             }
 
 
