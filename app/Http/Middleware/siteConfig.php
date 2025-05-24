@@ -150,7 +150,7 @@ class siteConfig
             "gdpr" => Storage::url($gdpr->value),
             "cookie" => Storage::url($cookie->value),
             "footerLegal" => $footerLegal->value,
-            "googleAnalytics" => $googleAnalytics->value,
+            "googleAnalytics" => $googleAnalytics?->value,
             "alerts" => $alerts,
         ];
 
