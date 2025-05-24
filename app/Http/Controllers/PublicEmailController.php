@@ -73,11 +73,11 @@ class PublicEmailController extends Controller
         } catch(\Throwable $e) {
 
             Log::error($e->getMessage());
-            notify()->error(__("An error occurred while sending the message!"));
+            session()->flash('error', __("An error occurred while sending the message!"));
             return redirect()->back();
         }
 
-        notify()->success(__("Email sent successfully"));
+        session()->flash('success', __("Email sent successfully"));
 
         return redirect()->back();
 

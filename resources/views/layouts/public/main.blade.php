@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/lineicons.css') }}"/>
 
     <!--Cookie-->
-    <!-- <script src="https://cdn.websitepolicies.io/lib/cookieconsent/1.0.3/cookieconsent.min.js"></script>
+    <script src="https://cdn.websitepolicies.io/lib/cookieconsent/1.0.3/cookieconsent.min.js"></script>
     <script>
         window.addEventListener("load", function() {
             window.wpcc.init({
@@ -29,21 +29,24 @@
                 },
                 "position": "bottom",
                 "content": {
-                    "href": "https://easycoverpro.com/files/Cookie_hun.pdf",
-                    "message": "A weboldal sütiket (cookie) használ a jobb felhasználói élmény érdekében.",
-                    "link": "Bővebben",
-                    "button": "Rendben!",
+                    "href": "{{ $cookie }}",
+                    "message": "{{ __('common.cookie_alert') }}",
+                    "link": "{{ __('common.cookie_more') }}",
+                    "button": "{{ __('common.cookie_okay') }}",
                 }
             })
         });
-    </script> -->
-    <!-- <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
-    <script id="CookieDeclaration" src="https://consent.cookiebot.com/7f0258e1-7f3c-4638-b15f-bdb7927f6265/cd.js" type="text/javascript" async></script> -->
+    </script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7f0258e1-7f3c-4638-b15f-bdb7927f6265" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="CookieDeclaration" src="https://consent.cookiebot.com/7f0258e1-7f3c-4638-b15f-bdb7927f6265/cd.js" type="text/javascript" async></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.21.2/dist/sweetalert2.all.min.js" integrity="sha256-2cF8LEvY4Y6qbBpy0hsBqgplu9hdPTfMw9in7pBNdww=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.21.2/dist/sweetalert2.min.css" integrity="sha256-H1Ft2A7EmjxJgn+YpiRX+B1/pixqC12iBTjvJEDlA3Y=" crossorigin="anonymous">
 
     <!-- Laravel Notify -->
-    @notifyCss
+    <!-- @notifyCss -->
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script async src="https://www.google.com/recaptcha/api.js"></script>
     @vite('resources/sass/app.scss')
@@ -72,20 +75,59 @@
 @vite('resources/js/public.js')
 @yield("scripts")
 
+@if (!empty($googleAnalytics))
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $googleAnalytics }}"></script>
+    <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{{ $googleAnalytics }}'); </script>
+@endif
+
 
 
     <!-- Laravel Notify -->
-    @include('notify::components.notify')
-    @notifyJs
+   <!--  @include('notify::components.notify')
+    @notifyJs -->
 
 @foreach ($alerts as $alert)
 <script>
     Swal.fire({
+        title: '{!! $alert->title !!}',
         html: '{!! $alert->content !!}',
-        confirmButtonText:'Tovább az oldalra'
+        confirmButtonText:'{{ __("Tovább az oldalra") }}',
+        confirmButtonColor: "var(--bs-gray)",
+        background: "{{ $alert->background != null ? ' center url(' . Storage::url($alert->background) . ')' : '#fff' }}",
     })
 </script>
 @endforeach
+
+@if(session('success'))
+<script>
+    Swal.fire({
+        icon: 'success',
+        title: '{{ __("Sikeres művelet!") }}',
+        text: '{{ session('success') }}',
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+    });
+</script>
+@endif
+
+@if(session('error'))
+<script>
+    Swal.fire({
+        icon: 'error',
+        title: '{{ __("Hiba történt!") }}',
+        text: '{{ session('error') }}',
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+    });
+</script>
+@endif
 
 </body>
 </html>

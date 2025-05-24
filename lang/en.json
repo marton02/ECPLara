@@ -7,5 +7,9 @@
     "Email sent successfully": "Email sent successfully!",
     "An error occurred while sending the message": "An error occurred while sending the message",
 
-    "Regards,": "Regards,"
+    "Regards,": "Regards,",
+
+    "Sikeres művelet!": "Success!",
+    "Hiba történt!": "Error!",
+    "Tovább az oldalra": "Go to the site"
 }

@@ -122,7 +122,18 @@ class siteConfig
         if (empty($footerLegal)) {
 
             $footerLegal = SiteSetting::where("language", "hu")
-                ->whereRelation("variable","name","FOOTER_LEGAL")
+                ->whereRelation("variable","name","GOOGLE_ANALYTICS_CODE")
+                ->first();
+        }
+
+        $googleAnalytics = SiteSetting::where("language", $locale)
+            ->whereRelation("variable","name","GOOGLE_ANALYTICS_CODE")
+            ->first();
+
+        if (empty($googleAnalytics)) {
+
+            $googleAnalytics = SiteSetting::where("language", "hu")
+                ->whereRelation("variable","name","GOOGLE_ANALYTICS_CODE")
                 ->first();
         }
 
@@ -139,6 +150,7 @@ class siteConfig
             "gdpr" => Storage::url($gdpr->value),
             "cookie" => Storage::url($cookie->value),
             "footerLegal" => $footerLegal->value,
+            "googleAnalytics" => $googleAnalytics?->value,
             "alerts" => $alerts,
         ];
 
